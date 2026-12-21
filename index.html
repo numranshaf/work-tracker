@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e8eef9">
+<title>My Work Tracker</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Work Tracker">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem("wt_mode")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<style>
+:root{color-scheme:light;--app-font-size:16px;--r:24px;--blur:24px;--pad:1.1rem;--gap:.75rem;--ease:cubic-bezier(.22,.8,.25,1);--spring:cubic-bezier(.34,1.5,.5,1)}
+html[data-mode=dark]{color-scheme:dark}html[data-radius=sharp]{--r:10px}html[data-radius=round]{--r:32px}
+html[data-density=compact]{--pad:.75rem;--gap:.5rem}html[data-density=compact] label{margin-top:.55rem}html[data-density=compact] th,html[data-density=compact] td{padding:.35rem .3rem}
+html[data-motion=off] *,html[data-motion=off] *::before{animation:none!important;transition:none!important}
+body{--accent:#3b6fee;--ink:#142033;--muted:#5b687e;--line:rgba(20,32,51,.11);--panel:rgba(255,255,255,.5);--field:rgba(255,255,255,.62);--base:#e8eef9;--o1:#8db0ff;--o2:#c4a6ff;--o3:#79e0cf;--edge:rgba(255,255,255,.85);--sh:rgba(40,60,110,.28);--ind:rgba(255,255,255,.72);--on:#fff;--green:#0f8a52;--blue:#2c6bd6;--red:#d1364a;--amber:#a35f00}
+html[data-mode=dark] body{--accent:#4d7eff;--ink:#eaf1ff;--muted:#9eb0cb;--line:rgba(190,210,245,.14);--panel:rgba(34,46,74,.46);--field:rgba(8,16,32,.45);--base:#070c18;--o1:#2a58cc;--o2:#6a3cc2;--o3:#0e8796;--edge:rgba(255,255,255,.22);--sh:rgba(0,0,0,.55);--ind:rgba(255,255,255,.14);--green:#6ee7a0;--blue:#6aa7ff;--red:#ff8f86;--amber:#fbbf5b}
+body[data-theme=ocean]{--accent:#0a8294;--ink:#10303a;--muted:#4f6f79;--base:#e4f3f6;--o1:#6fdbe6;--o2:#8fc4ff;--o3:#8ff0c8;--panel:rgba(240,252,254,.5)}
+body[data-theme=emerald]{--accent:#0f8a62;--ink:#15352a;--muted:#52756a;--base:#e6f5ed;--o1:#7fe3b2;--o2:#b3e6d2;--o3:#9fd8ff;--panel:rgba(242,252,247,.5)}
+body[data-theme=sunset]{--accent:#d9623a;--ink:#42291f;--muted:#85685d;--base:#fbeee8;--o1:#ffb48f;--o2:#ffa6cf;--o3:#ffd88a;--panel:rgba(255,248,243,.52)}
+body[data-theme=lavender]{--accent:#7357d1;--ink:#2d2446;--muted:#6f6688;--base:#f2ecfb;--o1:#c4aaff;--o2:#ffb0e0;--o3:#a9c8ff;--panel:rgba(250,246,255,.52)}
+body[data-theme=rose]{--accent:#c2325f;--ink:#3a1424;--muted:#7d5a68;--base:#fbeaf0;--o1:#ffa6c4;--o2:#ffc8a6;--o3:#d7b2ff;--panel:rgba(255,247,250,.52)}
+body[data-theme=graphite]{--accent:#3b4350;--ink:#1a1d22;--muted:#666d78;--base:#ececee;--o1:#c9ced8;--o2:#b8bfcc;--o3:#d9dde5;--panel:rgba(255,255,255,.52)}
+html[data-mode=dark] body[data-theme=ocean]{--accent:#35c6dc;--base:#061317;--o1:#0e7f93;--o2:#2a58cc;--o3:#0e9a76}
+html[data-mode=dark] body[data-theme=emerald]{--accent:#3fd49b;--base:#06130e;--o1:#0e8a5e;--o2:#1f6f8f;--o3:#2a58cc}
+html[data-mode=dark] body[data-theme=sunset]{--accent:#ff8a5c;--base:#160b07;--o1:#b4471f;--o2:#a22f6f;--o3:#a8741a}
+html[data-mode=dark] body[data-theme=lavender]{--accent:#a99bff;--base:#0e0a18;--o1:#5a3cc2;--o2:#a02d86;--o3:#2a58cc}
+html[data-mode=dark] body[data-theme=rose]{--accent:#f06a95;--base:#16090d;--o1:#a8284f;--o2:#a85a1f;--o3:#6a3cc2}
+html[data-mode=dark] body[data-theme=graphite]{--accent:#c9ccd3;--base:#0c0d0f;--o1:#3a4150;--o2:#2a2f3a;--o3:#4a5160}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html{font-size:var(--app-font-size,16px);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0 auto;max-width:880px;padding:max(16px,env(safe-area-inset-top)) 14px calc(124px + env(safe-area-inset-bottom));min-height:100dvh;background:var(--base);color:var(--ink);font:1rem/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif}
+html[data-font="rounded"] body{font-family:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",Nunito,"Varela Round",Quicksand,system-ui,sans-serif}
+html[data-font="clean"] body{font-family:"Helvetica Neue",Helvetica,Arial,Roboto,sans-serif}
+html[data-font="serif"] body{font-family:Charter,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
+html[data-font="mono"] body{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Roboto Mono","Courier New",monospace}
+html[data-font="hand"] body{font-family:"Bradley Hand","Segoe Print","Comic Sans MS","Chalkboard SE",cursive}
+.lg-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.lg-bg i{position:absolute;width:64vmax;height:64vmax;border-radius:50%;filter:blur(64px);opacity:.8}
+.lg-bg i:nth-child(1){background:var(--o1);left:-24vmax;top:-26vmax;animation:d1 28s ease-in-out infinite alternate}
+.lg-bg i:nth-child(2){background:var(--o2);right:-28vmax;top:10vmax;animation:d2 34s ease-in-out infinite alternate}
+.lg-bg i:nth-child(3){background:var(--o3);left:-6vmax;bottom:-34vmax;animation:d3 31s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(22vmax,14vmax) scale(1.18)}}@keyframes d2{to{transform:translate(-20vmax,18vmax) scale(.9)}}@keyframes d3{to{transform:translate(24vmax,-14vmax) scale(1.12)}}
+:is(.card,.tm-box,.bottom-nav,#toast){background:linear-gradient(150deg,var(--panel),color-mix(in srgb,var(--panel) 55%,transparent));-webkit-backdrop-filter:blur(var(--blur)) saturate(170%);backdrop-filter:blur(var(--blur)) saturate(170%);border:0;border-radius:var(--r);box-shadow:inset 0 1px 0 var(--edge),inset 0 -1px 0 color-mix(in srgb,var(--edge) 25%,transparent),0 16px 40px -14px var(--sh)}
+.card{position:relative;padding:var(--pad);margin-bottom:var(--gap)}
+:is(.card,.bottom-nav)::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(140deg,var(--edge),transparent 38%,transparent 62%,color-mix(in srgb,var(--edge) 55%,transparent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.26),transparent 62%)}.card:hover::after{opacity:1}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:is(.card,.tm-box,.bottom-nav,#toast){background:var(--base)}}
+main{display:block}
+header{display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin:4px 4px 14px}
+h1{font-size:1.1rem;margin:0;font-weight:750;letter-spacing:-.02em}h2{font-size:1.1rem;margin:0 0 .75rem;font-weight:700;letter-spacing:-.01em}
+.vh{font-size:1.7rem;letter-spacing:-.03em;margin:6px 4px 14px}
+.sub,.muted{color:var(--muted);font-size:.84rem}.sub{margin-top:.1rem}
+.hdr-r{display:flex;gap:.5rem;align-items:center}
+.pill{white-space:nowrap;background:var(--field);border:1px solid var(--line);border-radius:99px;padding:.22rem .65rem;font-size:.74rem;color:var(--muted);font-weight:600}
+.view{display:none}.view.active{display:block}
+.view.active>*{animation:rise .6s var(--ease) both}.view.active>:nth-child(2){animation-delay:.05s}.view.active>:nth-child(3){animation-delay:.1s}.view.active>:nth-child(4){animation-delay:.15s}.view.active>:nth-child(n+5){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}}@keyframes fade{from{opacity:0}}@keyframes squish{40%{transform:scale(1.16,.88)}}
+.hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.4rem 1rem;padding:22px;margin-bottom:var(--gap)}
+.hero .muted{font-size:.9rem}#greet{font-weight:600}
+.clock{font-size:3.2rem;font-weight:700;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;margin:.35rem 0 .6rem}
+.state{display:flex;align-items:center;gap:.5rem;font-size:.88rem;color:var(--muted)}
+.dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--muted);opacity:.6}
+.hero.live .dot{background:var(--green);opacity:1;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 55%,transparent)}100%{box-shadow:0 0 0 .6rem transparent}}
+#goalText{grid-column:1/-1;font-size:.85rem}
+.ring-wrap{position:relative;width:104px;height:104px;flex:none}.ring{width:100%;height:100%;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:10;stroke-linecap:round}.ring-bg{stroke:var(--line)}
+.ring-fg{stroke:var(--accent);stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 1.2s var(--ease);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 55%,transparent))}
+.ring-wrap.ot .ring-fg{stroke:var(--amber)}
+.ring-label{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ring-label strong{font-size:1.2rem;letter-spacing:-.02em}.ring-label span{font-size:.72rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}.grid>.card:last-child:nth-child(odd){grid-column:1/-1}
+.card .grid>div,.chips>div{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:.7rem .8rem}
+#cardToday{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:var(--gap)}#cardToday>.card{margin:0;padding:.85rem;border-radius:calc(var(--r)*.8)}#cardToday>.card:last-child:nth-child(odd){grid-column:auto}#cardToday .note{display:none}#cardToday .muted{font-size:.74rem}
+.metric{font-size:1.4rem;font-weight:750;margin-top:.15rem;font-variant-numeric:tabular-nums;letter-spacing:-.02em;overflow-wrap:anywhere}#cardToday .metric{font-size:1.05rem}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:.9rem 0}
+button{font:inherit;font-size:.92rem;font-weight:600;border:0;border-radius:14px;padding:.72rem .9rem;color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent);box-shadow:inset 0 1px 0 var(--edge);cursor:pointer;transition:transform .3s var(--spring),box-shadow .25s,background .25s}
+button:active{transform:scale(.95)}button:disabled{opacity:.4;pointer-events:none}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.blue,button.green,button.red{color:#fff;--c:var(--accent);background:linear-gradient(180deg,color-mix(in srgb,var(--c),#fff 24%),var(--c));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 22px -8px color-mix(in srgb,var(--c),transparent 25%)}
+button.green{--c:var(--green)}button.red{--c:var(--red)}html[data-mode=dark] button.green,html[data-mode=dark] button.red{color:#06100f}
+.actions button{padding:1rem;font-size:1rem}
+.smallbtn{padding:.5rem .75rem;font-size:.82rem;border-radius:12px}.icon-btn{width:2.5rem;height:2.5rem;padding:0;border-radius:50%;display:grid;place-items:center}
+.ic{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+label{display:block;color:var(--muted);font-size:.82rem;font-weight:600;margin:.8rem 0 .3rem}
+input,select{width:100%;min-width:0;font:inherit;font-size:max(16px,1rem);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:14px;padding:.7rem .8rem;transition:border-color .2s,box-shadow .2s}
+input:focus-visible,select:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}select option{color:#142033;background:#fff}
+.row{display:flex;justify-content:space-between;gap:.6rem;align-items:center}.status{color:var(--green);font-size:.85rem;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.82rem}th,td{text-align:left;padding:.6rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;white-space:nowrap}tbody tr:hover{background:var(--field)}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .75rem}
+.note,.inline-help{font-size:.82rem;color:var(--muted);line-height:1.5;margin-top:.6rem}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.75rem}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.cal-day{min-height:3.4rem;padding:.4rem .1rem;border-radius:14px;border:1px solid var(--line);background:var(--field);box-shadow:none;font-size:.7rem;color:var(--muted);font-weight:500}
+.cal-day .num{display:block;color:var(--ink);font-weight:700;font-size:.9rem;margin-bottom:.15rem}
+.cal-day.work{background:color-mix(in srgb,var(--green) 20%,transparent);border-color:color-mix(in srgb,var(--green) 50%,transparent)}
+.cal-day.extra{background:color-mix(in srgb,var(--blue) 20%,transparent);border-color:color-mix(in srgb,var(--blue) 50%,transparent)}
+.cal-day.off{background:color-mix(in srgb,var(--red) 18%,transparent);border-color:color-mix(in srgb,var(--red) 45%,transparent)}
+.cal-day.today{outline:2px solid var(--accent);outline-offset:-2px}
+.calendar-legend{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.75rem}.legend-dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-right:.35rem}
+.period-switch{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:16px;background:var(--field);margin:0 0 .9rem}
+.period-switch .period-btn{flex:1;padding:.5rem;border-radius:12px;background:none;box-shadow:none;color:var(--muted)}
+.period-switch .period-btn.active{background:var(--panel);color:var(--ink);box-shadow:inset 0 1px 0 var(--edge),0 4px 12px -6px var(--sh)}
+.manage-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}.manage-actions button{flex:1;min-width:7rem}
+.history-actions{display:flex;gap:.3rem;flex-wrap:wrap}.history-actions button{padding:.4rem .55rem;font-size:.7rem}
+footer{color:var(--muted);font-size:.76rem;line-height:1.55;margin:.5rem 4px}
+.bars{display:flex;gap:.55rem;align-items:flex-end;height:8rem;margin:.25rem 0 1rem}
+.bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.4rem;font-size:.74rem;color:var(--muted)}
+.bar .fill{width:100%;min-height:4px;height:0;border-radius:99px;background:linear-gradient(0deg,var(--accent),color-mix(in srgb,var(--accent),#fff 38%));opacity:.6;transition:height .9s var(--ease)}
+.bar.now .fill{opacity:1}.bar.now span{color:var(--ink);font-weight:700}.bar.extra .fill{background:var(--blue)}.bar.off .fill{background:var(--red);opacity:.3}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.chips b{display:block;font-size:.95rem;margin-top:.15rem}
+#toast{position:fixed;z-index:6000;left:50%;top:auto;bottom:calc(98px + env(safe-area-inset-bottom));transform:translate(-50%,24px) scale(.94);opacity:0;padding:.7rem 1.2rem;border-radius:99px;font-size:.9rem;font-weight:600;max-width:calc(100% - 32px);text-align:center;pointer-events:none;transition:opacity .35s,transform .5s var(--spring)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(calc(100% - 24px),560px);z-index:1000;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;border-radius:32px;isolation:isolate;overflow:hidden}
+.nav-indicator{position:absolute;top:6px;bottom:6px;left:0;width:0;z-index:0;border-radius:26px;background:linear-gradient(180deg,var(--ind),color-mix(in srgb,var(--ind) 40%,transparent));box-shadow:inset 0 1px 0 var(--edge),inset 0 0 0 1px color-mix(in srgb,var(--edge) 35%,transparent),0 6px 16px -6px var(--sh);transition:left .6s var(--spring),width .6s var(--spring)}.nav-indicator.squish{animation:squish .6s var(--ease)}
+.bottom-nav button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;background:none;box-shadow:none;color:var(--muted);font-size:.74rem;border-radius:26px;min-width:0}
+.bottom-nav button.active{color:var(--accent)}.bottom-nav .ic{width:23px;height:23px;transition:transform .5s var(--spring)}.bottom-nav button.active .ic{transform:translateY(-1px) scale(1.1)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:430px){.clock{font-size:2.7rem}.ring-wrap{width:88px;height:88px}.metric{font-size:1.2rem}}
+@media(max-width:360px){.formgrid{grid-template-columns:1fr}}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.2rem,1fr));gap:.5rem;margin-bottom:.4rem}
+.sw-btn{display:flex;flex-direction:column;gap:.35rem;padding:.45rem;font-size:.75rem;text-align:center}
+.sw-btn i{height:1.5rem;border-radius:9px;background:linear-gradient(90deg,var(--c1) 34%,var(--c3) 34% 67%,var(--c2) 67%);border:1px solid var(--line)}
+.sw-btn.active{box-shadow:0 0 0 2px var(--accent)}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line);font-weight:600;font-size:.92rem}.setrow:last-of-type{border-bottom:0}
+.setrow .muted{display:block;font-weight:400}.setrow select,.setrow input[type=time]{width:auto;max-width:11rem}
+.tg{position:relative;display:inline-block;width:2.9rem;height:1.7rem;margin:0;flex:none}
+.tg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:1}
+.tg i{position:absolute;inset:0;border-radius:99px;background:color-mix(in srgb,var(--ink) 18%,transparent);box-shadow:inset 0 1px 3px rgba(0,0,0,.15);transition:background .3s}
+.tg i::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.3rem;height:1.3rem;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .5s var(--spring)}
+.tg input:checked+i{background:var(--accent)}.tg input:checked+i::after{transform:translateX(1.2rem)}.tg input:focus-visible+i{outline:2px solid var(--accent);outline-offset:2px}
+.badge{display:inline-block;padding:.18rem .65rem;border-radius:99px;font-size:.75rem;font-weight:700;white-space:nowrap}
+.badge.ok{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}.badge.warn{background:color-mix(in srgb,var(--amber) 16%,transparent);color:var(--amber)}.badge.none{background:var(--field);color:var(--muted)}
+.statline{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.92rem}.statline b{font-variant-numeric:tabular-nums}
+.statline.tot{font-size:1.05rem;font-weight:700}.statline.warn b{color:var(--amber)}.statline.good b{color:var(--green)}
+.payrow{display:flex;justify-content:space-between;align-items:center;gap:.8rem;width:100%;text-align:left;margin-bottom:.4rem;font-weight:500;background:var(--field)}.payrow b{display:block}.payrow.active{box-shadow:0 0 0 2px var(--accent)}
+html[data-hide~=chart] #cardChart,html[data-hide~=overview] #overviewSection,html[data-hide~=pay] #homePay,html[data-hide~=today] #cardToday{display:none}
+.tm-ov{position:fixed;inset:0;z-index:4000;display:grid;place-items:center;padding:1rem;background:rgba(8,14,18,.45);animation:fade .2s}
+.tm-box{width:min(22rem,100%);margin:0;box-shadow:0 24px 60px -20px rgba(0,0,0,.5)}
+.tm-box input{font-size:max(1.6rem,16px);text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+#toast{z-index:6000}
+.rp-ov{position:fixed;inset:0;z-index:3500;overflow:auto;background:rgba(10,20,32,.72);padding:calc(1rem + env(safe-area-inset-top)) .75rem calc(1.25rem + env(safe-area-inset-bottom));color:#18324d;font:14px -apple-system,Segoe UI,Arial,sans-serif}
+.rp-sheet{max-width:850px;margin:0 auto;background:#fff;padding:1.4rem;border-radius:16px}
+.rp-sheet h1{margin:0 0 .3rem;font-size:1.5rem;color:#18324d}.rp-sheet .m{color:#6f879f;font-size:.8rem}
+.rp-m{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:.6rem;margin:1.2rem 0}.rp-m div{border:1px solid #dce7ef;border-radius:10px;padding:.7rem;font-size:.8rem}.rp-m b{display:block;font-size:1.2rem;margin-top:.3rem;color:#1c527b}
+.rp-sheet table{width:100%;border-collapse:collapse;font-size:.78rem}.rp-sheet th,.rp-sheet td{text-align:left;padding:.5rem .35rem;border-bottom:1px solid #e3ebf1;color:#18324d}
+.rp-act{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-bottom:.9rem}.rp-act .full{grid-column:1/-1}
+.rp-ov button.rp-b{background:#2f74b8;color:#fff;border:0;box-shadow:none;border-radius:10px;padding:.8rem;font-weight:700;font-size:.9rem}
+.rp-ov button.rp-b:hover{background:#265f98;transform:none}.rp-ov button.rp-b.alt{background:#718096}.rp-ov button.rp-b.alt:hover{background:#5f6c80}
+.rp-help{background:#eef5fb;border:1px solid #d7e6f3;border-radius:10px;padding:.7rem .8rem;margin-bottom:1rem;font-size:.78rem;line-height:1.5;color:#31516c}
+@media print{body>*:not(.rp-ov){display:none!important}.rp-ov{position:static;overflow:visible;background:#fff;padding:0}.rp-sheet{padding:0}.rp-act,.rp-help{display:none!important}@page{size:A4;margin:14mm}}
+</style>
+<style>
+/* v11: smaller default sizing + auto-arranging layout */
+.clock{font-size:clamp(2.1rem,9vw,2.8rem)}
+.vh{font-size:1.35rem;margin:4px 4px 10px}
+h1,h2{font-size:1rem}
+.hero{padding:16px}
+.ring-wrap{width:84px;height:84px}
+.actions button{padding:.75rem;font-size:.92rem}
+.metric{font-size:1.2rem}
+.bottom-nav{width:min(calc(100% - 24px),520px)}
+.bottom-nav button{font-size:.68rem;padding:7px 2px 6px}
+.bottom-nav .ic{width:21px;height:21px}
+body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+@media(max-width:420px){
+ .grid,.formgrid{gap:.5rem}
+ .card .grid>div,.chips>div{padding:.55rem .65rem}
+ table{font-size:.76rem}
+}
+@media(min-width:760px){
+ body{max-width:1120px}
+ .view.active{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:var(--gap);align-items:start}
+ .view.active>*{margin-bottom:0}
+ .view.active>.vh,.view.active>.hero,.view.active>#cardToday,.view.active>.period-switch,.view.active>footer,.view.active>.card:has(table),.view.active>.card:has(.calendar-grid){grid-column:1/-1}
+}
+#remBanner{position:fixed;left:10px;right:10px;top:max(10px,env(safe-area-inset-top));z-index:3000;display:none;flex-direction:column;gap:8px;max-width:620px;margin:0 auto}
+#remBanner .ri{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.7rem .8rem;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);box-shadow:0 12px 30px -12px var(--sh)}
+#remBanner .ri span{flex:1 1 12rem;font-size:.9rem;font-weight:600}
+#remBanner .ri button{padding:.45rem .7rem;font-size:.8rem}
+/* Fix: date/time/select boxes touching or overflowing on phones (iOS ignores width on native date/time inputs) */
+input[type=date],input[type=time],input[type=month]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;min-height:3rem;margin:0}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value,input[type=month]::-webkit-date-and-time-value{min-width:0;margin:0 auto;text-align:center}
+.formgrid{column-gap:.9rem!important;row-gap:.8rem!important;margin-bottom:.4rem}
+.formgrid>*{min-width:0}
+.formgrid input,.formgrid select{width:100%;max-width:100%;min-width:0}
+label{display:block}
+.formgrid select{min-height:46px}
+</style></head>
+<body><div class="lg-bg"><i></i><i></i><i></i></div><main>
+<header id="homeSection"><div><h1>My Work Tracker</h1><div class="sub" id="today"></div></div><div class="hdr-r"><span class="pill">Private · Offline</span><button type="button" class="icon-btn" id="modeBtn" aria-label="Toggle dark mode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button></div></header>
+<div class="view active" id="v-home">
+<section class="card hero" id="hero"><div><div class="muted" id="greet"></div><div class="clock" id="liveClock">--:--</div><div class="state"><i class="dot"></i><span id="heroState"></span></div></div><div class="muted" id="goalText" style="grid-column:1/-1"></div></section>
+<section class="card">
+<div class="row"><h2>Today's attendance</h2><span class="status" id="state">Not clocked in</span></div>
+<div class="grid"><div><div class="muted">Clock in</div><strong id="inTime">—</strong></div><div><div class="muted">Clock out</div><strong id="outTime">—</strong></div></div>
+<div class="formgrid" style="margin-top:8px"><div><label for="todayType">Today's work type</label><select id="todayType"><option value="work">Regular work day</option><option value="extra">Extra working day · flat pay</option></select></div><div><label for="todayBranch">Branch</label><select id="todayBranch"></select></div></div><div class="actions"><button class="green" id="clockIn">Clock In</button><button class="red" id="clockOut" disabled>Clock Out</button></div>
+<div class="row" style="margin-top:10px"><div class="muted" id="hint">Clock in to begin recording your shift.</div><button class="smallbtn secondary" id="editToday">Edit today</button></div>
+</section>
+<section class="grid" id="cardToday">
+<div class="card"><div class="muted">Net working today</div><div class="metric" id="net">0h 00m</div></div>
+<div class="card"><div class="muted">Overtime today</div><div class="metric" id="ot">0h 00m</div></div>
+<div class="card"><div class="muted">Extra-day pay / OT today</div><div class="metric" id="todayPay">AED 0.00</div><div class="note">Extra-day pay and regular overtime use your saved work rules.</div></div>
+</section>
+<section class="card" id="overviewSection">
+ <div class="row"><h2>Work overview</h2><span class="pill" id="overviewLabel">This week</span></div>
+ <div class="period-switch" role="group" aria-label="Overview period">
+  <button type="button" class="period-btn" data-period="day">Day</button>
+  <button type="button" class="period-btn active" data-period="week">Week</button>
+  <button type="button" class="period-btn" data-period="month">Month</button>
+ </div>
+ <div class="grid">
+  <div><div class="muted">Working days</div><div class="metric" id="overviewDays">0</div></div>
+  <div><div class="muted">Net working time</div><div class="metric" id="overviewNet">0h 00m</div></div>
+  <div><div class="muted">Overtime</div><div class="metric" id="overviewOT">0h 00m</div></div>
+  <div><div class="muted">Estimated pay</div><div class="metric" id="overviewPay">AED 0.00</div></div>
+ </div>
+ <div class="note" id="overviewHint">Your current week at a glance.</div>
+</section>
+<section class="card" id="cardChart"><div class="row"><h2>This week</h2><span class="pill">Net hours per day</span></div><div class="bars" id="bars"></div><div class="chips"><div><span class="muted">Longest shift</span><b id="cLong">—</b></div><div><span class="muted">Average shift</span><b id="cAvg">—</b></div><div><span class="muted">Top branch</span><b id="cBranch">—</b></div></div></section>
+<section class="card" id="homePay"><div class="row"><h2>Salary this month</h2><span class="badge none" id="hpBadge">Not recorded</span></div><div class="grid"><div><div class="muted">Total due</div><div class="metric" id="hpDue">AED 0.00</div></div><div><div class="muted">Still unpaid</div><div class="metric" id="hpLeft">AED 0.00</div></div></div><div class="note" id="hpNote"></div></section>
+</div>
+<div class="view" id="v-log"><h2 class="vh">Attendance</h2>
+<section class="card" id="attendanceSection">
+<div class="row"><h2 id="manualTitle">＋ Manual entry</h2><span class="pill">Edit any work entry</span></div>
+<div class="note">Add or correct a regular day, an extra working day, or an off day. Regular-day overtime starts after your configured threshold. All hours on an extra working day count as overtime.</div>
+<div class="formgrid">
+<div><label for="mDate">Work date</label><input id="mDate" type="date"></div>
+<div><label for="mIn">Clock-in time</label><input id="mIn" type="time" value="12:00" step="900"></div>
+<div><label for="mOut">Clock-out time</label><input id="mOut" type="time" value="23:00" step="900"></div>
+<div><label for="mType">Entry type</label><select id="mType"><option value="work">Regular work day</option><option value="extra">Extra working day</option><option value="off">Off day</option></select></div>
+<div><label for="mBranch">Branch</label><select id="mBranch"></select></div>
+<div style="grid-column:1/-1"><label for="mNote">Extra note for this day</label><input id="mNote" type="text" maxlength="500" placeholder="Add a note (optional)"></div>
+</div>
+<div class="actions"><button class="blue" id="saveManual" style="width:100%;margin-top:16px">Save work entry</button><button class="secondary" id="cancelEdit" style="margin-top:16px;display:none">Cancel edit</button><button class="red" id="deleteEntry" style="margin-top:16px;display:none">Delete entry</button></div>
+<div class="note">Choose any saved date to edit its work type, branch, clock-in/out times and note. For an open shift, enter the final clock-out time here. Overnight shifts are not supported.</div>
+</section>
+<section class="card">
+<div class="row"><h2>Attendance history</h2><div class="history-actions"><button class="smallbtn blue" id="histPdf">Export PDF</button><button class="smallbtn blue" id="csv">Export CSV</button></div></div>
+<div class="formgrid" style="margin:10px 0 0"><div><label for="histPdfPeriod">PDF period</label><select id="histPdfPeriod"><option value="cycle">This pay cycle</option><option value="prev">Previous pay cycle</option><option value="all">All entries</option><option value="custom">Custom dates</option></select></div><div class="muted" style="align-self:end;padding-bottom:.7rem">PDF also follows the branch filter below.</div></div>
+<div class="formgrid" id="histCustom" style="margin:10px 0 0;display:none"><div><label for="histFrom">From</label><input id="histFrom" type="date"></div><div><label for="histTo">To</label><input id="histTo" type="date"></div></div>
+<div class="formgrid" style="margin:10px 0 12px">
+<div><label for="historySearch">Search attendance</label><input id="historySearch" type="search" placeholder="Search date, branch or note"></div>
+<div><label for="historyBranch">Filter branch</label><select id="historyBranch"><option value="all">All branches</option></select></div>
+</div><div class="muted" id="historyCount" style="margin-bottom:8px"></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Attendance</th><th>Branch</th><th>In–Out</th><th>Net</th><th>OT</th><th>Extra note / adjustments</th></tr></thead><tbody id="history"></tbody></table></div>
+<div class="muted" id="empty" style="padding:12px 0">No attendance entries yet.</div>
+</section>
+</div>
+<div class="view" id="v-cal"><h2 class="vh">Calendar</h2>
+<section class="card" id="calendarSection">
+<div class="row"><h2>Attendance calendar</h2><span class="pill" id="calendarMonth"></span></div>
+<div class="calendar-head"><button class="smallbtn secondary" id="prevMonth" aria-label="Previous month">‹ Previous</button><button class="smallbtn secondary" id="nextMonth" aria-label="Next month">Next ›</button></div>
+<div class="calendar-grid" id="calendarWeekdays"><div class="muted">Mon</div><div class="muted">Tue</div><div class="muted">Wed</div><div class="muted">Thu</div><div class="muted">Fri</div><div class="muted">Sat</div><div class="muted">Sun</div></div>
+<div class="calendar-grid" id="calendarDays" style="margin-top:5px"></div>
+<div class="calendar-legend"><span class="muted"><i class="legend-dot" style="background:var(--green)"></i>Regular work</span><span class="muted"><i class="legend-dot" style="background:var(--blue)"></i>Extra day</span><span class="muted"><i class="legend-dot" style="background:var(--red)"></i>Off day</span></div>
+<div class="note">Select a date to see its attendance and branch details.</div><div class="note" id="calendarDetail">Choose a date on the calendar.</div>
+</section>
+<section class="card">
+<div class="row"><h2>Monthly preview</h2><span class="pill" id="monthLabel"></span></div>
+<div class="grid">
+ <div><div class="muted">Working days</div><div class="metric" id="monthWork">0</div></div>
+ <div><div class="muted">Off days</div><div class="metric" id="monthOff">0</div></div>
+ <div><div class="muted">Extra working days</div><div class="metric" id="monthExtra">0</div></div>
+ <div><div class="muted">Net working time</div><div class="metric" id="monthNet">0h 00m</div></div>
+ <div><div class="muted">Total overtime</div><div class="metric" id="monthOT">0h 00m</div></div>
+ <div><div class="muted">Estimated OT pay</div><div class="metric" id="monthPay">AED 0.00</div></div>
+</div><div class="note" id="monthAverage">Average per working day: 0h 00m</div>
+</section>
+</div>
+<div class="view" id="v-pay"><h2 class="vh">Money</h2>
+<section class="card" id="salarySection">
+<div class="row"><h2>Salary</h2><span class="pill" id="salaryCurrency">AED</span></div>
+<div class="calendar-head"><button class="smallbtn secondary" id="salPrev" aria-label="Previous month">‹ Prev</button><b id="salMonth"></b><button class="smallbtn secondary" id="salNext" aria-label="Next month">Next ›</button></div>
+<div class="statline"><span>Base salary</span><b id="salaryBase"></b></div>
+<div class="statline"><span>Overtime and extra-day pay</span><b id="salaryAddons"></b></div>
+<div class="statline"><span>Allowance</span><b id="lgAllow"></b></div>
+<div class="statline"><span>Deduction</span><b id="lgDed"></b></div>
+<div class="statline" id="rowCarry"><span id="lgCarryLbl">Unpaid from last month</span><b id="lgCarry"></b></div>
+<div class="statline tot"><span>Total due</span><b id="salaryTotal"></b></div>
+<div class="statline"><span>Paid</span><b id="lgPaid"></b></div>
+<div class="statline tot"><span>Unpaid balance</span><b id="lgLeft"></b></div>
+<div class="note" id="salaryBreakdown"></div>
+<label for="baseSalary">Base monthly salary</label><input id="baseSalary" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Enter your basic monthly salary">
+<div class="formgrid"><div><label for="salaryAllowance">Allowance this month</label><input id="salaryAllowance" type="number" step="0.01" inputmode="decimal" placeholder="0.00"></div><div><label for="salaryDeduction">Deduction this month</label><input id="salaryDeduction" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
+<div class="inline-help">Allowance and deduction are saved for the month shown above. Total due = base + overtime + allowance − deduction + any unpaid balance from the month before.</div>
+</section>
+<section class="card" id="payCard">
+<div class="row"><h2>Payment received</h2><span class="badge none" id="salBadge">Not recorded</span></div>
+<label for="salPaid">Amount paid so far</label><input id="salPaid" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+<div class="manage-actions"><button class="green" id="salFull">Mark fully paid</button><button class="secondary" id="salClear">Clear payment</button></div>
+<div class="setrow" style="margin-top:.6rem"><div>Move unpaid balance to next month<span class="muted">Adds what is still owed to the next salary</span></div><label class="tg"><input type="checkbox" id="salShift" aria-label="Move unpaid balance to next month"><i></i></label></div>
+<label for="salNote">Payment note</label><input id="salNote" maxlength="120" placeholder="e.g. Cash received, rest promised on the 10th">
+<div class="note" id="salShiftNote"></div>
+</section>
+<section class="card"><h2>Pay history</h2><div id="payHist"></div></section>
+<section class="card" id="reportsSection">
+ <div class="row"><h2>Weekly & monthly reports</h2><span class="pill">PDF preview</span></div>
+ <div class="period-switch" role="group" aria-label="Report period">
+  <button type="button" class="period-btn active" data-report-period="week">Weekly</button>
+  <button type="button" class="period-btn" data-report-period="month">Monthly</button>
+ </div>
+ <div class="formgrid">
+  <div id="reportWeekWrap"><label for="reportWeekDate">Choose a date in the week</label><input id="reportWeekDate" type="date"></div>
+  <div id="reportMonthWrap" style="display:none"><label for="reportMonthDate">Choose salary month (cycle ends in this month)</label><input id="reportMonthDate" type="month"></div>
+ </div>
+ <div class="note" id="reportRange">Current week</div>
+ <div class="grid" style="margin-top:14px">
+  <div><div class="muted">Total working hours</div><div class="metric" id="reportHours">0h 00m</div></div>
+  <div><div class="muted">Total overtime</div><div class="metric" id="reportOT">0h 00m</div></div>
+  <div><div class="muted">Regular workdays</div><div class="metric" id="reportWorkDays">0</div></div>
+  <div><div class="muted">Extra working days</div><div class="metric" id="reportExtraDays">0</div></div>
+ </div>
+ <div class="note" id="reportOffDays">Off days: 0</div>
+ <div style="overflow-x:auto;margin-top:12px"><table><thead><tr><th>Date</th><th>Type</th><th>Hours</th><th>OT</th><th>Branch</th></tr></thead><tbody id="reportTable"></tbody></table></div>
+ <div class="actions"><button class="blue" id="previewReport" style="width:100%">Preview / Print PDF</button></div>
+ <div class="note">Tap Preview / Print PDF to view the report here, then choose Print / Save PDF.</div>
+</section>
+</div>
+<div class="view" id="v-settings"><h2 class="vh">Settings</h2>
+<section class="card"><h2>Your name</h2><input type="text" id="userName" maxlength="40" autocomplete="name" placeholder="Enter your name" aria-label="Your name" style="width:100%;box-sizing:border-box"><p style="opacity:.7;font-size:.85em">Shown on your reports and exported files.</p></section>
+<section class="card" id="settingsCard"><h2>Work and pay rules</h2>
+<div class="formgrid">
+<div><label for="currencyCode">Currency label</label><input id="currencyCode" maxlength="5" value="AED" placeholder="AED"></div>
+<div><label for="otThreshold">Shift hours before OT</label><input id="otThreshold" type="number" min="0" max="24" step="0.25" value="10"></div>
+<div><label for="otRate">OT rate per hour</label><input id="otRate" type="number" min="0" step="0.01" value="5"></div>
+<div><label for="extraDayPay">Extra-day flat pay</label><input id="extraDayPay" type="number" min="0" step="0.01" value="50"></div>
+<div><label for="cycleStart">Salary cycle starts on day</label><input id="cycleStart" type="number" min="1" max="28" step="1" inputmode="numeric" value="26"></div>
+</div>
+<div class="inline-help">Salary cycle: 26 means 26th to 25th of next month (26 Feb – 25 Mar is the March salary). Use 1 for a normal calendar month.</div>
+<button class="blue" id="saveRules" style="width:100%;margin-top:.9rem">Save work rules</button>
+<div class="inline-help">Changes apply to calculations, including saved attendance.</div>
+</section>
+<section class="card" id="remCard"><h2>Clock in / out reminders</h2>
+<div class="setrow"><div>Remind me<span class="muted">If I forget to clock in or clock out</span></div><label class="tg"><input type="checkbox" id="remOn" aria-label="Clock in and out reminders"><i></i></label></div>
+<div class="formgrid" style="margin-top:.6rem">
+<div><label for="remIn">Not clocked in by</label><input id="remIn" type="time" value="12:15"></div>
+<div><label for="remOut">Still clocked in after</label><input id="remOut" type="time" value="23:15"></div>
+<div><label for="remEvery">Repeat every (minutes)</label><input id="remEvery" type="number" min="5" max="240" step="5" value="30" inputmode="numeric"></div>
+</div>
+<div class="actions" style="margin:.8rem 0 0"><button class="blue" id="remPerm" type="button">Allow phone notifications</button><button class="secondary" id="remTest" type="button">Send test</button></div>
+<div class="inline-help" id="remStatus"></div>
+<div class="inline-help">Reminders appear as a banner inside the app and as a phone notification. They only fire while the tracker is open (including in the background). A web page cannot wake your phone when it is fully closed. A day marked as an off day gets no reminder. If a past shift was left without a clock-out, a banner asks you to fix it when you open the app.</div>
+</section>
+<section class="card"><h2>Branches</h2>
+<label for="newBranch">Add a branch</label><input id="newBranch" maxlength="40" placeholder="Enter new branch name">
+<div class="manage-actions"><button class="green" id="addBranch">Add branch</button><button class="secondary" id="renameBranch">Rename</button><button class="red" id="deleteBranch">Delete</button></div>
+<div class="inline-help" id="branchSummary"></div>
+<div class="inline-help">Rename and Delete act on the branch selected in Today's attendance on Home.</div>
+</section>
+<section class="card"><h2>Date, time and shifts</h2>
+<div class="setrow"><div>Week starts on</div><select id="weekStart"><option value="1">Monday</option><option value="6">Saturday</option><option value="0">Sunday</option></select></div>
+<div class="setrow"><div>Clock format</div><select id="timeFmt"><option value="auto">Device default</option><option value="12">12-hour</option><option value="24">24-hour</option></select></div>
+<div class="setrow"><div>Usual shift start<span class="muted">Pre-fills manual entries</span></div><input type="time" id="defIn" step="900"></div>
+<div class="setrow"><div>Usual shift end</div><input type="time" id="defOut" step="900"></div>
+</section>
+<section class="card"><h2>Appearance</h2>
+<label>Color mode</label>
+<div class="period-switch" role="group" aria-label="Color mode"><button type="button" class="period-btn" data-mode-set="auto">Auto</button><button type="button" class="period-btn" data-mode-set="light">Light</button><button type="button" class="period-btn" data-mode-set="dark">Dark</button></div>
+<label>Theme</label><div class="swatches" id="swatches"></div>
+<select id="colorTheme" hidden aria-hidden="true"><option value="default">Pearl</option><option value="ocean">Ocean</option><option value="emerald">Emerald</option><option value="sunset">Sunset</option><option value="lavender">Lavender</option><option value="rose">Rose</option><option value="graphite">Graphite</option></select>
+<div class="setrow"><div>Text size<span class="muted">Scales every screen</span></div><select id="fontSize"><option value="11">Tiny · 11</option><option value="12">Extra small · 12</option><option value="13">Small · 13</option><option value="14">Compact · 14</option><option value="0" selected>Auto (fits screen)</option><option value="16">Default · 16</option><option value="18">Large · 18</option><option value="20">Extra large · 20</option></select></div>
+<div class="setrow"><div>Font style<span class="muted">Uses fonts already on your device</span></div><select id="fontFam"><option value="system">Default</option><option value="rounded">Rounded</option><option value="clean">Clean (Helvetica / Arial)</option><option value="serif">Serif (book style)</option><option value="mono">Monospace</option><option value="hand">Handwritten</option></select></div>
+<div class="setrow"><div>Spacing<span class="muted">Compact fits more on screen</span></div><select id="prDensity"><option value="compact">Compact</option><option value="comfortable">Comfortable</option></select></div>
+<div class="setrow"><div>Corners</div><select id="prRadius"><option value="sharp">Sharp</option><option value="soft">Soft</option><option value="round">Round</option></select></div>
+<div class="setrow"><div>Animations<span class="muted">Turn off for a calmer feel</span></div><label class="tg"><input type="checkbox" id="motionTg" aria-label="Animations"><i></i></label></div>
+<div class="setrow" hidden><div>Liquid glass<span class="muted">Frosted surfaces with fluid motion</span></div><label class="tg"><input type="checkbox" id="glassTg" aria-label="Liquid glass"><i></i></label></div>
+<div class="setrow" hidden><div>Glass strength</div><select id="glassLvl"><option value="subtle">Subtle</option><option value="normal">Normal</option><option value="strong">Strong</option></select></div>
+</section>
+<section class="card"><h2>Home screen</h2><div class="muted">Choose what shows on Home.</div>
+<div class="setrow"><div>Today's totals</div><label class="tg"><input type="checkbox" data-show="today" aria-label="Today's totals"><i></i></label></div>
+<div class="setrow"><div>Work overview</div><label class="tg"><input type="checkbox" data-show="overview" aria-label="Work overview"><i></i></label></div>
+<div class="setrow"><div>Salary status</div><label class="tg"><input type="checkbox" data-show="pay" aria-label="Salary status"><i></i></label></div>
+<div class="setrow"><div>Weekly chart</div><label class="tg"><input type="checkbox" data-show="chart" aria-label="Weekly chart"><i></i></label></div>
+</section>
+<section class="card" id="toolsSection"><h2>Backup and restore</h2><div class="muted">Download a backup regularly to keep your records if browser data is cleared.</div>
+<div class="actions"><button class="secondary" id="backup">Download backup</button><button class="secondary" id="restoreBtn">Restore backup</button></div><input type="file" id="restoreFile" accept="application/json,.json" hidden></section>
+<section class="card" id="gasSection"><h2>Auto backup to Google Drive</h2><div class="muted">Paste the web app link and secret key from your Google Apps Script. Your records are then saved to your Drive whenever they change.</div>
+<label for="gasUrl">Web app link</label><input id="gasUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label for="gasKey">Secret key</label><input id="gasKey" type="password" placeholder="Your secret key" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div class="setrow"><div>Back up automatically when records change</div><label class="tg"><input type="checkbox" id="gasAuto" aria-label="Back up automatically"><i></i></label></div>
+<div class="actions"><button class="smallbtn blue" id="gasNow">Back up now</button><button class="secondary" id="gasRestore">Restore from Drive</button></div>
+<div class="muted" id="gasStatus" style="margin-top:10px"></div></section>
+<section class="card" id="fsSection"><h2>Google Drive backup</h2><div class="muted">Save a copy of your records to Google Drive.</div>
+<div class="setrow"><div>Send to Google Drive<span class="muted">Opens the share sheet. Pick Drive and save. One tap each time.</span></div><button class="secondary" id="fsShare">Share</button></div>
+<div class="setrow" id="fsFolderRow"><div>Auto-save to a folder<span class="muted" id="fsStatus">Choose your Google Drive folder and every change is saved there automatically. Works on desktop Chrome or Edge with Drive for desktop installed.</span></div><button class="secondary" id="fsPick">Choose</button></div>
+<div class="actions" id="fsActs" hidden><button class="secondary" id="fsNow">Save now</button><button class="secondary" id="fsOff">Stop</button></div></section>
+<footer>Records are stored locally in this browser on this device; no account or server is used. Browser storage can be cleared, so export backups regularly. Add this page to your Home Screen for app-like access.</footer>
+</div>
+</main>
+<nav class="bottom-nav" id="nav" aria-label="Main navigation" style="--i:0"><i class="nav-indicator"></i><button type="button" class="active" data-view="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></button><button type="button" data-view="log"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Attendance</span></button><button type="button" data-view="cal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendar</span></button><button type="button" data-view="pay"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 11h18M7 15h3"/></svg><span>Money</span></button><button type="button" data-view="settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></button></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const KEY='myWorkTracker_v2', $=id=>document.getElementById(id);
+let data={days:{},settings:{baseSalary:0,branches:['Sharjah','Khawneej'],otThreshold:10,otRate:5,extraDayPay:50,currency:'AED',monthlyAdjustments:{}}};
+try{data=JSON.parse(localStorage.getItem(KEY))||data;if(!data.days)data.days={};if(!data.settings)data.settings={};}catch(e){}
+data.settings.branches=Array.isArray(data.settings.branches)&&data.settings.branches.length?data.settings.branches:['Sharjah','Khawneej'];
+data.settings.otThreshold=Number.isFinite(Number(data.settings.otThreshold))?Number(data.settings.otThreshold):10;
+data.settings.otRate=Number.isFinite(Number(data.settings.otRate))?Number(data.settings.otRate):5;
+data.settings.extraDayPay=Number.isFinite(Number(data.settings.extraDayPay))?Number(data.settings.extraDayPay):50;
+data.settings.currency=data.settings.currency||'AED';
+data.settings.cycleStart=Math.min(28,Math.max(1,Math.round(Number(data.settings.cycleStart)||26)));
+const cycleStart=()=>Math.min(28,Math.max(1,Math.round(Number(data.settings.cycleStart)||26)));
+const monthKeyShift=(mk,n)=>{const[y,m]=mk.split('-').map(Number),d=new Date(y,m-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+/* Pay cycle: with start day 25, 25 Feb - 24 Mar is the "March" salary month. Start day 1 = normal calendar month. */
+function cycleKeyOf(key){const cs=cycleStart(),mk=key.slice(0,7);return cs>1&&Number(key.slice(8,10))>=cs?monthKeyShift(mk,1):mk}
+function cycleRange(mk){const cs=cycleStart(),[y,m]=mk.split('-').map(Number);return cs<=1?{start:new Date(y,m-1,1,12),end:new Date(y,m,0,12)}:{start:new Date(y,m-2,cs,12),end:new Date(y,m-1,cs-1,12)}}
+function cycleText(mk){const r=cycleRange(mk),f=d=>d.toLocaleDateString([],{day:'numeric',month:'short'});return f(r.start)+' – '+f(r.end)+' '+r.end.getFullYear()}
+data.settings.monthlyAdjustments=data.settings.monthlyAdjustments||{};
+data.settings.payments=data.settings.payments||{};
+const wkOff=d=>{const w=data.settings.weekStart===undefined?1:Number(data.settings.weekStart);return (d.getDay()-w+7)%7};
+const hr12=()=>data.settings.timeFmt==='12'?true:data.settings.timeFmt==='24'?false:undefined;
+const defIn=()=>data.settings.defIn||'12:00',defOut=()=>data.settings.defOut||'23:00';
+let calendarCursor=new Date();calendarCursor=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth(),1);
+let overviewPeriod='week', editingDay=null;
+const dateKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const fmtTime=t=>t?new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:hr12()}):'—';
+const fmt=n=>{n=Math.max(0,Math.floor(n||0));return `${Math.floor(n/60)}h ${String(n%60).padStart(2,'0')}m`};
+const duration=d=>d&&d.start&&d.end?Math.max(0,Math.floor((d.end-d.start)/60000)):d&&d.start?Math.max(0,Math.floor((Date.now()-d.start)/60000)):0;
+const isWorkDay=d=>d&&(d.type==='work'||d.type==='extra');
+const overtime=d=>!isWorkDay(d)?0:(d.manualOTMinutes!==undefined&&d.manualOTMinutes!==null?Math.max(0,Number(d.manualOTMinutes)||0):d.type==='extra'?duration(d):Math.max(0,duration(d)-Math.round((Number(data.settings.otThreshold)||0)*60)));
+const money=n=>(data.settings.currency||'AED')+' '+(Number(n)||0).toFixed(2);
+const otPay=d=>!isWorkDay(d)?0:(d.manualOTPay!==undefined&&d.manualOTPay!==null?Math.max(0,Number(d.manualOTPay)||0):d.type==='extra'?(d.end?Number(data.settings.extraDayPay)||0:0):overtime(d)/60*(Number(data.settings.otRate)||0));
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render();if(window.fsSchedule)fsSchedule();if(window.gasSchedule)gasSchedule()}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function deleteDay(day){const e=data.days[day];if(!e)return;if(!confirm(`Delete the entry for ${day}? Its hours, overtime pay and note will be removed. This cannot be undone.`))return;delete data.days[day];if(editingDay===day)resetEntryEditor();save();alert('Entry deleted.')}
+function editDayNote(day){const entry=data.days[day];if(!entry)return;const note=prompt(`Extra note for ${day}:`,entry.note||'');if(note===null)return;entry.note=note.trim().slice(0,500);save()}
+let salaryMonth=cycleKeyOf(dateKey());function currentMonthKey(){return salaryMonth}
+function monthAdjustment(){return data.settings.monthlyAdjustments[currentMonthKey()]||{allowance:0,deduction:0}}
+function refreshBranchSelects(){
+ const branches=data.settings.branches||['Sharjah','Khawneej'];
+ const fill=(id,includeAll=false)=>{const el=$(id),old=el.value;el.innerHTML=(includeAll?'<option value="all">All branches</option>':'')+branches.map(b=>`<option value="${escapeHTML(b)}">${escapeHTML(b)}</option>`).join('');if(old&&[...el.options].some(o=>o.value===old))el.value=old;else if(includeAll)el.value='all';};
+ fill('todayBranch');fill('mBranch');fill('historyBranch',true);
+ $('branchSummary').textContent='Available branches: '+branches.join(' · ');
+}
+function saveMonthlyAdjustment(){
+ const key=currentMonthKey(),allowance=Math.max(0,Number($('salaryAllowance').value)||0),deduction=Math.max(0,Number($('salaryDeduction').value)||0);
+ data.settings.monthlyAdjustments[key]={allowance,deduction};save();
+}
+function adjustDay(day){
+ const d=data.days[day];if(!d||d.type==='off')return;
+ const currentOT=d.manualOTMinutes!==undefined&&d.manualOTMinutes!==null?String((Number(d.manualOTMinutes)/60).toFixed(2)):String((overtime(d)/60).toFixed(2));
+ const currentPay=d.manualOTPay!==undefined&&d.manualOTPay!==null?String(d.manualOTPay):String(otPay(d).toFixed(2));
+ const ot=prompt(`Custom overtime hours for ${day}. Leave blank to use automatic rule.`,currentOT);
+ if(ot===null)return;
+ const pay=prompt(`Custom overtime/extra-day pay for ${day}. Leave blank to calculate from the saved work rules.`,currentPay);
+ if(pay===null)return;
+ if(ot.trim()==='' )delete d.manualOTMinutes;
+ else if(Number.isFinite(Number(ot))&&Number(ot)>=0)d.manualOTMinutes=Math.round(Number(ot)*60);
+ else {alert('Enter a valid non-negative overtime value.');return}
+ if(pay.trim()==='')delete d.manualOTPay;
+ else if(Number.isFinite(Number(pay))&&Number(pay)>=0)d.manualOTPay=Number(pay);
+ else {alert('Enter a valid non-negative pay amount.');return}
+ save();
+}
+
+function dateFromKey(key){return new Date(key+'T12:00:00')}
+function renderOverview(){
+ const today=dateFromKey(dateKey()),start=new Date(today),end=new Date(today);
+ if(overviewPeriod==='week'){
+  const offset=wkOff(today);start.setDate(today.getDate()-offset);end.setDate(start.getDate()+6);
+ }else if(overviewPeriod==='month'){
+  {const cr=cycleRange(cycleKeyOf(dateKey()));start.setTime(cr.start.getTime());end.setTime(cr.end.getTime());}
+ }
+ const keys=Object.keys(data.days).filter(key=>{const d=dateFromKey(key);return d>=start&&d<=end});
+ const entries=keys.map(key=>data.days[key]).filter(isWorkDay);
+ const net=entries.reduce((a,d)=>a+duration(d),0),ot=entries.reduce((a,d)=>a+overtime(d),0),pay=entries.reduce((a,d)=>a+otPay(d),0);
+ const fmtDate=d=>d.toLocaleDateString([],{day:'numeric',month:'short'});
+ $('overviewLabel').textContent=overviewPeriod==='day'?'Today':overviewPeriod==='week'?'This week':cycleStart()>1?'This pay cycle':'This month';
+ $('overviewDays').textContent=entries.length;
+ $('overviewNet').textContent=fmt(net);$('overviewOT').textContent=fmt(ot);$('overviewPay').textContent=money(pay);
+ $('overviewHint').textContent=overviewPeriod==='day'?fmtDate(start):`${fmtDate(start)} – ${fmtDate(end)} · ${keys.filter(k=>data.days[k].type==='off').length} off day(s)`;
+ document.querySelectorAll('[data-period]').forEach(b=>b.classList.toggle('active',b.dataset.period===overviewPeriod));
+}
+function loadEntryForEdit(day){
+ const entry=data.days[day];if(!entry)return;
+ editingDay=day;$('mDate').value=day;$('mType').value=entry.type||'work';
+ $('mBranch').value=entry.branch||$('mBranch').value;$('mNote').value=entry.note||'';
+ if(entry.type!=='off'&&entry.start){
+  const local=new Date(entry.start),out=entry.end?new Date(entry.end):new Date();
+  const hhmm=d=>`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  $('mIn').value=hhmm(local);$('mOut').value=hhmm(out);
+ }else{$('mIn').value='';$('mOut').value=''}
+ $('mType').dispatchEvent(new Event('change'));
+ $('manualTitle').textContent='✎ Edit work entry · '+day;
+ $('saveManual').textContent='Save changes';$('cancelEdit').style.display='block';$('deleteEntry').style.display='block';
+ $('attendanceSection').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function resetEntryEditor(){
+ editingDay=null;$('manualTitle').textContent='＋ Manual entry';$('saveManual').textContent='Save work entry';
+ $('cancelEdit').style.display='none';$('deleteEntry').style.display='none';$('mDate').value=dateKey();$('mType').value='work';
+ $('mIn').value=defIn();$('mOut').value=defOut();$('mNote').value='';
+ $('mType').dispatchEvent(new Event('change'));
+}
+
+function render(){
+ const k=dateKey(),d=data.days[k],working=!!(isWorkDay(d)&&d.start&&!d.end),done=!!(isWorkDay(d)&&d.end);
+ $('today').textContent=new Date().toLocaleDateString([],{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+ const n=isWorkDay(d)?duration(d):0;
+ $('net').textContent=fmt(n);$('ot').textContent=fmt(overtime(d));$('todayPay').textContent=money(otPay(d));
+ $('inTime').textContent=isWorkDay(d)?fmtTime(d.start):'—';$('outTime').textContent=isWorkDay(d)?fmtTime(d.end):'—';
+ $('state').textContent=!d?'Not clocked in':d.type==='off'?'Off day':d.type==='extra'?'Extra day · '+(done?'Completed':'Working'):done?'Completed':'Working';
+ $('clockIn').disabled=working;$('clockOut').disabled=!working;$('todayType').disabled=working||!!(d&&d.type==='off');if(d&&isWorkDay(d))$('todayType').value=d.type;
+ $('hint').textContent=d&&d.type==='off'?'Today is marked as an off day.':working?'Your shift is being recorded.':'Clock in to begin recording your shift.';
+ const rows=Object.entries(data.days).sort((a,b)=>b[0].localeCompare(a[0]));
+ const month=cycleKeyOf(k),monthRows=rows.filter(([day])=>cycleKeyOf(day)===month),workRows=monthRows.filter(([,v])=>isWorkDay(v)),extraRows=monthRows.filter(([,v])=>v.type==='extra');
+ const offCount=monthRows.filter(([,v])=>v.type==='off').length,totalNet=workRows.reduce((sum,[,v])=>sum+duration(v),0),totalOT=workRows.reduce((sum,[,v])=>sum+overtime(v),0),totalPay=workRows.reduce((sum,[,v])=>sum+otPay(v),0);
+ $('monthLabel').textContent=cycleStart()>1?cycleText(month):new Date(k+'T12:00:00').toLocaleDateString([],{month:'long',year:'numeric'});
+ $('monthWork').textContent=workRows.length-extraRows.length;$('monthOff').textContent=offCount;$('monthExtra').textContent=extraRows.length;$('monthNet').textContent=fmt(totalNet);$('monthOT').textContent=fmt(totalOT);$('monthPay').textContent=money(totalPay);
+ $('monthAverage').textContent=`Average per working day: ${fmt(workRows.length?totalNet/workRows.length:0)}`;
+ const base=Number(data.settings.baseSalary)||0; $('baseSalary').value=base?base:''; const adj=monthAdjustment();$('salaryAllowance').value=adj.allowance||'';$('salaryDeduction').value=adj.deduction||'';
+ $('salaryBase').textContent=money(base); $('salaryAddons').textContent=money(totalPay);
+ $('salaryTotal').textContent=money(base+totalPay+(Number(adj.allowance)||0)-(Number(adj.deduction)||0));
+ $('salaryBreakdown').textContent=`Allowance ${money(adj.allowance)} · Deduction ${money(adj.deduction)}`;
+ renderCalendar();renderOverview();renderReport();
+ const search=($('historySearch')?.value||'').trim().toLowerCase(),branchFilter=$('historyBranch')?.value||'all';
+ const visibleRows=rows.filter(([day,v])=>(branchFilter==='all'||(v.branch||'Not set')===branchFilter)&&(!search||[day,v.branch||'',v.note||'',v.type||''].join(' ').toLowerCase().includes(search)));
+ $('history').innerHTML=visibleRows.map(([day,v])=>{const isOff=v.type==='off',isExtra=v.type==='extra',net=isOff?0:duration(v),ot=isOff?0:overtime(v),pay=isOff?0:otPay(v),note=v.note||'',branch=v.branch||'Not set';return `<tr><td>${day}</td><td>${isOff?'Off day':isExtra?'Extra working day':'Regular work'}</td><td>${escapeHTML(branch)}</td><td>${isOff?'—':fmtTime(v.start)+'<br>'+fmtTime(v.end)}</td><td>${isOff?'—':fmt(net)}</td><td>${isOff?'—':fmt(ot)}<br><span class="muted">${money(pay)}</span></td><td><div>${escapeHTML(note)||'—'}</div><div class="history-actions" style="margin-top:6px"><button class="smallbtn secondary" data-note-day="${day}">${note?'Edit note':'Add note'}</button><button class="smallbtn blue" data-edit-day="${day}">Edit entry</button><button class="smallbtn red" data-delete-day="${day}">Delete</button>${!isOff?`<button class="smallbtn blue" data-adjust-day="${day}">Adjust OT / pay</button>`:''}</div>${v.manualOTMinutes!==undefined||v.manualOTPay!==undefined?'<span class="muted">Custom adjustment active</span>':''}</td></tr>`}).join('');
+ $('historyCount').textContent=`Showing ${visibleRows.length} of ${rows.length} attendance entries`;
+ $('empty').style.display=visibleRows.length?'none':'block';
+ document.querySelectorAll('[data-note-day]').forEach(btn=>btn.onclick=()=>editDayNote(btn.dataset.noteDay));document.querySelectorAll('[data-adjust-day]').forEach(btn=>btn.onclick=()=>adjustDay(btn.dataset.adjustDay));document.querySelectorAll('[data-edit-day]').forEach(btn=>btn.onclick=()=>loadEntryForEdit(btn.dataset.editDay));document.querySelectorAll('[data-delete-day]').forEach(btn=>btn.onclick=()=>deleteDay(btn.dataset.deleteDay));
+}
+$('clockIn').onclick=()=>{const k=dateKey(),old=data.days[k];if(isWorkDay(old)&&!old.end){alert('You already have an open shift today.');return}if(old&&old.type==='off'){alert('Today is marked as an off day. Change it using Manual entry first.');return}data.days[k]={type:$('todayType').value==='extra'?'extra':'work',branch:$('todayBranch').value,start:Date.now(),end:null,note:old&&old.note||''};save()};
+$('clockOut').onclick=()=>{const d=data.days[dateKey()];if(!d||!d.start||d.end)return;if(!confirm('Clock out now and save today’s attendance?'))return;d.end=Date.now();save();alert(`Saved. Net work: ${fmt(duration(d))}. Overtime: ${fmt(overtime(d))}.`)};
+$('mDate').value=dateKey();
+$('mType').onchange=()=>{const off=$('mType').value==='off';$('mIn').disabled=off;$('mOut').disabled=off;if(off){$('mIn').value='';$('mOut').value=''}else{if(!$('mIn').value)$('mIn').value=defIn();if(!$('mOut').value)$('mOut').value=defOut()}};
+$('saveManual').onclick=()=>{
+ const day=$('mDate').value,type=$('mType').value,previous=data.days[editingDay||day];
+ if(!day){alert('Please select a date.');return}
+ if(editingDay&&day!==editingDay&&data.days[day]&&!confirm(`An entry already exists for ${day}. Replace it?`))return;
+ if(type==='off'){
+  data.days[day]={type:'off',branch:$('mBranch').value,manual:true,note:$('mNote').value.trim()};
+ }else{
+  const tin=$('mIn').value,tout=$('mOut').value;
+  if(!tin||!tout){alert('Please enter both clock-in and clock-out times.');return}
+  const start=new Date(`${day}T${tin}`).getTime(),end=new Date(`${day}T${tout}`).getTime();
+  if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start){alert('Clock-out must be later than clock-in.');return}
+  const updated={...(previous||{}),type:type==='extra'?'extra':'work',branch:$('mBranch').value,start,end,manual:true,note:$('mNote').value.trim()};
+  data.days[day]=updated;
+ }
+ if(editingDay&&editingDay!==day)delete data.days[editingDay];
+ const d=data.days[day];resetEntryEditor();save();
+ alert(d.type==='off'?'Off day saved.':`Work entry saved. Net work: ${fmt(duration(d))}. Overtime: ${fmt(overtime(d))}. Estimated OT pay: ${money(otPay(d))}.`);
+};
+$('cancelEdit').onclick=resetEntryEditor;$('deleteEntry').onclick=()=>{if(editingDay)deleteDay(editingDay)};
+$('editToday').onclick=()=>{if(data.days[dateKey()])loadEntryForEdit(dateKey());else{$('mDate').value=dateKey();$('attendanceSection').scrollIntoView({behavior:'smooth',block:'start'})}};
+document.querySelectorAll('[data-period]').forEach(btn=>btn.addEventListener('click',()=>{overviewPeriod=btn.dataset.period;renderOverview()}));
+function download(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('csv').onclick=()=>{const lines=[['Date','Type','Branch','Clock In','Clock Out','Net Working Time (h:mm)','Overtime (h:mm)','OT Rate AED/hour','Estimated OT Pay AED','Extra Note']];Object.entries(data.days).sort().forEach(([k,d])=>{if(d.type==='off')lines.push([k,'Off day',d.branch||'','','','','','', '',d.note||'']);else if(d.end)lines.push([k,d.type==='extra'?'Extra working day (flat AED 50)':'Work',d.branch||'',fmtTime(d.start),fmtTime(d.end),fmt(duration(d)),fmt(overtime(d)),d.type==='extra'?'—':data.settings.otRate,otPay(d),d.note||''])});download('work-attendance.csv',lines.map(r=>r.map(x=>`"${String(x).replaceAll('"','""')}"`).join(',')).join('\n'),'text/csv')};
+$('backup').onclick=()=>download('work-attendance-backup.json',JSON.stringify(data,null,2),'application/json');
+$('restoreBtn').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x.days||typeof x.days!=='object')throw Error('Invalid');if(!confirm('Replace the current attendance records with this backup?'))return;data=x;data.settings=data.settings||{};data.settings.monthlyAdjustments=data.settings.monthlyAdjustments||{};data.settings.payments=data.settings.payments||{};if(!Array.isArray(data.settings.branches)||!data.settings.branches.length)data.settings.branches=['Sharjah','Khawneej'];applyDisplaySettings();if(window.applyPrefs)applyPrefs();save();alert('Backup restored.')}catch(err){alert('Could not read this backup file.')}e.target.value=''};
+$('baseSalary').onchange=()=>{data.settings.baseSalary=Math.max(0,Number($('baseSalary').value)||0);save()};$('salaryAllowance').onchange=saveMonthlyAdjustment;$('salaryDeduction').onchange=saveMonthlyAdjustment;
+$('prevMonth').onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()-1);renderCalendar()};
+$('nextMonth').onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()+1);renderCalendar()};
+function renderCalendar(){
+ const year=calendarCursor.getFullYear(),month=calendarCursor.getMonth();
+ $('calendarMonth').textContent=calendarCursor.toLocaleDateString([],{month:'long',year:'numeric'});
+ const offset=wkOff(new Date(year,month,1)),daysInMonth=new Date(year,month+1,0).getDate(),cells=Array.from({length:offset},()=>'<div></div>');
+ for(let day=1;day<=daysInMonth;day++){
+  const key=`${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`,entry=data.days[key],kind=entry?(entry.type==='off'?'off':entry.type==='extra'?'extra':'work'):'';
+  const today=key===dateKey()?' today':'',marker=kind==='work'?'Work':kind==='extra'?'Extra':kind==='off'?'Off':'';
+  cells.push(`<button type="button" class="cal-day ${kind}${today}" data-calendar-day="${key}" aria-label="${key} ${marker}"><span class="num">${day}</span>${marker}</button>`);
+ }
+ $('calendarDays').innerHTML=cells.join('');
+ document.querySelectorAll('[data-calendar-day]').forEach(btn=>btn.onclick=()=>{
+  const key=btn.dataset.calendarDay,v=data.days[key];
+  if(!v){$('calendarDetail').textContent=`${key}: No attendance recorded.`;return}
+  const type=v.type==='off'?'Off day':v.type==='extra'?'Extra working day':'Regular work day',times=v.type==='off'?'No work hours':`${fmtTime(v.start)} – ${fmtTime(v.end)} · ${fmt(duration(v))}`;
+  $('calendarDetail').textContent=`${key} · ${type} · Branch: ${v.branch||'Not set'} · ${times}${v.note?' · Note: '+v.note:''}`;
+ });
+}
+
+let reportPeriod='week';
+const reportDateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function getReportData(){
+ const anchor=reportPeriod==='week'?( $('reportWeekDate').value ? dateFromKey($('reportWeekDate').value) : dateFromKey(dateKey()) ) : new Date(( $('reportMonthDate').value || dateKey().slice(0,7))+'-01T12:00:00');
+ let start=new Date(anchor),end=new Date(anchor);
+ if(reportPeriod==='week'){const offset=wkOff(start);start.setDate(start.getDate()-offset);end=new Date(start);end.setDate(start.getDate()+6);}
+ else {const cr=cycleRange($('reportMonthDate').value||cycleKeyOf(dateKey()));start=cr.start;end=cr.end;}
+ const rows=Object.entries(data.days).filter(([key])=>{const d=dateFromKey(key);return d>=start&&d<=end;}).sort((a,b)=>a[0].localeCompare(b[0]));
+ const work=rows.filter(([,d])=>isWorkDay(d));
+ return {start,end,rows,work,total:work.reduce((a,[,d])=>a+duration(d),0),ot:work.reduce((a,[,d])=>a+overtime(d),0),regular:work.filter(([,d])=>d.type==='work').length,extra:work.filter(([,d])=>d.type==='extra').length,off:rows.filter(([,d])=>d.type==='off').length};
+}
+function renderReport(){
+ const isWeek=reportPeriod==='week';
+ $('reportWeekWrap').style.display=isWeek?'block':'none';$('reportMonthWrap').style.display=isWeek?'none':'block';
+ document.querySelectorAll('[data-report-period]').forEach(b=>b.classList.toggle('active',b.dataset.reportPeriod===reportPeriod));
+ const r=getReportData(),fmtDate=d=>d.toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'});
+ $('reportRange').textContent=(isWeek||cycleStart()>1)?`${fmtDate(r.start)} – ${fmtDate(r.end)}`:r.start.toLocaleDateString([],{month:'long',year:'numeric'});
+ $('reportHours').textContent=fmt(r.total);$('reportOT').textContent=fmt(r.ot);$('reportWorkDays').textContent=r.regular;$('reportExtraDays').textContent=r.extra;$('reportOffDays').textContent=`Off days: ${r.off}`;
+ $('reportTable').innerHTML=r.rows.map(([day,d])=>`<tr><td>${day}</td><td>${d.type==='off'?'Off day':d.type==='extra'?'Extra day':'Regular'}</td><td>${d.type==='off'?'—':fmt(duration(d))}</td><td>${d.type==='off'?'—':fmt(overtime(d))}</td><td>${escapeHTML(d.branch||'Not set')}</td></tr>`).join('')||'<tr><td colspan="5">No attendance entries for this period.</td></tr>';
+}
+function makeReportPDF(lines){
+ const esc=s=>s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+ const pages=[]; for(let i=0;i<lines.length;i+=45) pages.push(lines.slice(i,i+45));
+ const objs=[]; const pageIds=[]; const fontId=3+pages.length*2;
+ objs[1]='<< /Type /Catalog /Pages 2 0 R >>';
+ for(let i=0;i<pages.length;i++){
+  const pageId=3+i*2, contentId=pageId+1; pageIds.push(`${pageId} 0 R`);
+  let stream='BT /F1 10 Tf 42 800 Td 14 TL\n';
+  pages[i].forEach((line,j)=>{if(j===0 && i===0) stream+='/F1 16 Tf ('+esc(line)+') Tj /F1 10 Tf T*\n';else stream+='('+esc(line.slice(0,105))+') Tj T*\n';});
+  stream+='ET';
+  objs[pageId]=`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${fontId} 0 R >> >> /Contents ${contentId} 0 R >>`;
+  objs[contentId]=`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`;
+ }
+ objs[2]=`<< /Type /Pages /Kids [${pageIds.join(' ')}] /Count ${pages.length} >>`;
+ objs[fontId]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>';
+ let out='%PDF-1.4\n',offsets=[0];
+ for(let i=1;i<objs.length;i++){offsets[i]=out.length;out+=`${i} 0 obj\n${objs[i]}\nendobj\n`;}
+ const xref=out.length;out+=`xref\n0 ${objs.length}\n0000000000 65535 f \n`;
+ for(let i=1;i<objs.length;i++)out+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
+ out+=`trailer\n<< /Size ${objs.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+ return new Blob([out],{type:'application/pdf'});
+}
+function buildReportPreview(){
+ const r=getReportData(),fmtDate=d=>d.toLocaleDateString([],{day:'numeric',month:'long',year:'numeric'});
+ const period=reportPeriod==='week'?'Weekly report':'Monthly report';
+ const body=r.rows.map(([day,d])=>`<tr><td>${escapeHTML(day)}</td><td>${d.type==='off'?'Off day':d.type==='extra'?'Extra working day':'Regular work'}</td><td>${d.type==='off'?'—':fmt(duration(d))}</td><td>${d.type==='off'?'—':fmt(overtime(d))}</td><td>${escapeHTML(d.branch||'Not set')}</td></tr>`).join('');
+ const overlay=document.createElement('div');
+ overlay.id='reportPreviewOverlay';
+ overlay.innerHTML=`<style>
+ #reportPreviewOverlay{position:fixed;inset:0;z-index:99999;overflow:auto;background:rgba(10,20,32,.72);padding:calc(16px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom));color:#18324d;font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+ #reportPreviewOverlay .sheet{max-width:850px;margin:0 auto;background:#fff;padding:24px;border-radius:16px;box-shadow:0 8px 30px #0002}
+ #reportPreviewOverlay h1{margin:0 0 5px;font-size:25px;color:#18324d}#reportPreviewOverlay .muted{color:#6f879f;font-size:12px}
+ #reportPreviewOverlay .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}
+ #reportPreviewOverlay .metric{border:1px solid #dce7ef;border-radius:10px;padding:12px;font-size:13px}
+ #reportPreviewOverlay .metric b{display:block;font-size:20px;margin-top:7px;color:#1c527b}
+ #reportPreviewOverlay table{width:100%;border-collapse:collapse;margin-top:18px;font-size:12px}#reportPreviewOverlay th,#reportPreviewOverlay td{text-align:left;padding:9px 6px;border-bottom:1px solid #e3ebf1}
+ #reportPreviewOverlay .preview-actions{display:flex;gap:10px;margin-bottom:10px;position:sticky;top:0;background:#fff;padding:4px 0;z-index:1}
+ #reportPreviewOverlay .save-help{background:#eef5fb;border:1px solid #d7e6f3;border-radius:10px;padding:11px 13px;margin:0 0 18px;font-size:12px;line-height:1.5;color:#31516c}
+ #reportPreviewOverlay .save-help b{color:#18324d}
+ #reportPreviewOverlay button{border:0;border-radius:9px;padding:12px 16px;background:#397fc4;color:white;font-weight:700;flex:1}
+ @media(max-width:560px){#reportPreviewOverlay .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#reportPreviewOverlay .sheet{padding:16px}#reportPreviewOverlay table{font-size:11px}#reportPreviewOverlay th,#reportPreviewOverlay td{padding:8px 4px}}
+ @media print{body>*:not(#reportPreviewOverlay){display:none!important}#reportPreviewOverlay{position:static;overflow:visible;background:#fff;padding:0}#reportPreviewOverlay .sheet{box-shadow:none;max-width:none;padding:0;border-radius:0}#reportPreviewOverlay .preview-actions,#reportPreviewOverlay .save-help{display:none!important}@page{size:A4;margin:14mm}}
+ </style><div class="sheet"><div class="preview-actions"><button type="button" id="printReportNow">Save PDF to Device</button><button type="button" id="closeReportPreview" style="background:#718096">Close preview</button></div><div class="save-help"><b>Save this report as a PDF:</b><br>iPhone / iPad: tap Save PDF to Device, then choose <b>Save to Files</b> in the share sheet.<br>Android: tap Save PDF to Device; the PDF will download to your device.</div>
+ <h1>${escapeHTML(reportTitle())}</h1><div class="muted">${period} · ${fmtDate(r.start)}${(reportPeriod==='week'||cycleStart()>1)?' – '+fmtDate(r.end):''}</div>
+ <div class="metrics"><div class="metric">Total working hours<b>${fmt(r.total)}</b></div><div class="metric">Total overtime<b>${fmt(r.ot)}</b></div><div class="metric">Regular workdays<b>${r.regular}</b></div><div class="metric">Extra working days<b>${r.extra}</b></div></div>
+ <p><b>Off days:</b> ${r.off}</p><table><thead><tr><th>Date</th><th>Attendance</th><th>Working hours</th><th>Overtime</th><th>Branch</th></tr></thead><tbody>${body||'<tr><td colspan="5">No attendance entries for this period.</td></tr>'}</tbody></table>
+ <p class="muted" style="margin-top:22px">Generated from attendance records saved in My Work Tracker.</p></div>`;
+ document.body.appendChild(overlay);
+ overlay.querySelector('#printReportNow').addEventListener('click',async()=>{
+  const btn=overlay.querySelector('#printReportNow');
+  const original=btn.textContent; btn.disabled=true; btn.textContent='Preparing PDF…';
+  try{
+    const clean=v=>String(v??'').normalize('NFKD').replace(/[^\x20-\x7E]/g,' ').replace(/\s+/g,' ').trim();
+    const lines=[
+      'MY WORK TRACKER'+(userName()?' - '+userName():''),
+      `${period} | ${fmtDate(r.start)}${(reportPeriod==='week'||cycleStart()>1)?' - '+fmtDate(r.end):''}`,
+      '',
+      `Total working hours: ${fmt(r.total)}`,
+      `Total overtime: ${fmt(r.ot)}`,
+      `Regular workdays: ${r.regular}`,
+      `Extra working days: ${r.extra}`,
+      `Off days: ${r.off}`,
+      '',
+      'DATE          ATTENDANCE          HOURS          OVERTIME          BRANCH',
+      '--------------------------------------------------------------------------',
+      ...(r.rows.length?r.rows.map(([day,d])=>`${day}   ${d.type==='off'?'Off day':d.type==='extra'?'Extra working day':'Regular work'}   ${d.type==='off'?'-':fmt(duration(d))}   ${d.type==='off'?'-':fmt(overtime(d))}   ${d.branch||'Not set'}`):['No attendance entries for this period.']),
+      '', 'Generated from attendance records saved in My Work Tracker.'
+    ].map(clean);
+    const pdf=makeReportPDF(lines);
+    const file=new File([pdf],fileName(`My_Work_Tracker_${reportPeriod}_Report.pdf`),{type:'application/pdf'});
+    if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:'My Work Tracker PDF report'});
+    }else{
+      const url=URL.createObjectURL(file),a=document.createElement('a');
+      a.href=url;a.download=file.name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+      alert('Your PDF download has started. If it does not appear, use your browser Share menu and choose Save to Files.');
+    }
+  }catch(err){
+    if(err && err.name!=='AbortError') alert('Could not save the PDF. Please try again or use your browser Print option.');
+  }finally{btn.disabled=false;btn.textContent=original;}
+});
+ overlay.querySelector('#closeReportPreview').addEventListener('click',()=>overlay.remove());
+}
+$('reportWeekDate').value=dateKey();$('reportMonthDate').value=cycleKeyOf(dateKey());
+document.querySelectorAll('[data-report-period]').forEach(btn=>btn.addEventListener('click',()=>{reportPeriod=btn.dataset.reportPeriod;renderReport()}));
+$('reportWeekDate').addEventListener('change',renderReport);$('reportMonthDate').addEventListener('change',renderReport);
+$('previewReport').onclick=buildReportPreview;
+const userName=()=>String((data.settings||{}).userName||'').trim();
+const reportTitle=()=>userName()?'My Work Tracker - '+userName():'My Work Tracker';
+const fileName=n=>userName()?userName().replace(/[\\/:*?"<>|\s]+/g,'_')+'_'+n:n;
+$('userName').oninput=()=>{data.settings.userName=$('userName').value;save()};
+function applyDisplaySettings(){
+ $('userName').value=(data.settings||{}).userName||'';
+ const settings=data.settings||{};
+ $('fontSize').value=String(settings.fontSize||0);
+ $('colorTheme').value=settings.theme||'default';
+ $('currencyCode').value=settings.currency||'AED';$('salaryCurrency').textContent=settings.currency||'AED';
+ $('otThreshold').value=settings.otThreshold??10;
+ $('otRate').value=settings.otRate??5;
+ $('extraDayPay').value=settings.extraDayPay??50;$('cycleStart').value=settings.cycleStart??26;
+ document.documentElement.style.setProperty('--app-font-size',settings.fontSize?settings.fontSize+'px':'clamp(12.5px,3.4vw,15.5px)');
+ document.body.dataset.theme=settings.theme||'default';
+ refreshBranchSelects();
+}
+$('fontSize').onchange=()=>{data.settings.fontSize=Number($('fontSize').value)||0;applyDisplaySettings();save()};
+$('colorTheme').onchange=()=>{data.settings.theme=$('colorTheme').value;applyDisplaySettings();save()};
+$('saveRules').onclick=()=>{
+ const threshold=Number($('otThreshold').value),rate=Number($('otRate').value),extra=Number($('extraDayPay').value),currency=$('currencyCode').value.trim().toUpperCase(),cyc=Number($('cycleStart').value);
+ if(!Number.isInteger(cyc)||cyc<1||cyc>28){alert('Salary cycle start day must be a whole number from 1 to 28.');return}
+ if(!Number.isFinite(threshold)||threshold<0||threshold>24||!Number.isFinite(rate)||rate<0||!Number.isFinite(extra)||extra<0||!currency||currency.length>5){alert('Please enter valid work rules and a currency label.');return}
+ data.settings.otThreshold=threshold;data.settings.otRate=rate;data.settings.extraDayPay=extra;data.settings.currency=currency;data.settings.cycleStart=cyc;
+ save();alert('Work rules saved.');
+};
+$('addBranch').onclick=()=>{
+ const name=$('newBranch').value.trim();
+ if(!name||name.length>40){alert('Enter a branch name up to 40 characters.');return}
+ if(data.settings.branches.some(b=>b.toLowerCase()===name.toLowerCase())){alert('That branch already exists.');return}
+ data.settings.branches.push(name);$('newBranch').value='';applyDisplaySettings();save();
+};
+$('renameBranch').onclick=()=>{
+ const old=$('todayBranch').value;if(!old){alert('No branch selected.');return}
+ const name=prompt('Rename branch:',old);if(name===null)return;const next=name.trim();
+ if(!next||next.length>40){alert('Enter a branch name up to 40 characters.');return}
+ if(data.settings.branches.some(b=>b.toLowerCase()===next.toLowerCase()&&b!==old)){alert('That branch name already exists.');return}
+ data.settings.branches=data.settings.branches.map(b=>b===old?next:b);
+ Object.values(data.days).forEach(d=>{if(d.branch===old)d.branch=next});
+ applyDisplaySettings();save();
+};
+$('deleteBranch').onclick=()=>{
+ const name=$('todayBranch').value;if(!name){alert('No branch selected.');return}
+ if(data.settings.branches.length<=1){alert('Keep at least one branch.');return}
+ if(!confirm(`Remove "${name}" from the branch list? Existing attendance records will keep this branch name.`))return;
+ data.settings.branches=data.settings.branches.filter(b=>b!==name);applyDisplaySettings();save();
+};
+applyDisplaySettings();
+render();
+document.querySelectorAll('[data-nav-target]').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  const target=$(btn.dataset.navTarget);
+  if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+  document.querySelectorAll('[data-nav-target]').forEach(item=>item.classList.toggle('active',item===btn));
+ });
+});
+$('historySearch').addEventListener('input',render);
+$('historyBranch').addEventListener('change',render);
+</script>
+<script>
+(function(){
+const VIEWS=['home','log','cal','pay','settings'],MODEKEY='wt_mode',mq=matchMedia('(prefers-color-scheme: dark)');
+const applyMode=()=>{let m=null;try{m=localStorage.getItem(MODEKEY)}catch(e){}document.documentElement.dataset.mode=m||(mq.matches?'dark':'light')};
+mq.addEventListener&&mq.addEventListener('change',applyMode);
+$('modeBtn').onclick=()=>{const n=document.documentElement.dataset.mode==='dark'?'light':'dark';try{localStorage.setItem(MODEKEY,n)}catch(e){}applyMode()};
+let tt;window.alert=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2800)};
+function show(v){const i=VIEWS.indexOf(v);if(i<0)return;
+ document.querySelectorAll('.view').forEach(e=>e.classList.toggle('active',e.id==='v-'+v));
+ document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+ $('nav').style.setProperty('--i',i);scrollTo({top:0});try{sessionStorage.setItem('wt_view',v)}catch(e){}}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+$('editToday').addEventListener('click',()=>show('log'));
+const _load=loadEntryForEdit;loadEntryForEdit=function(d){_load(d);show('log')};
+addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}},{passive:true});
+const C=2*Math.PI*34,pad=n=>String(n).padStart(2,'0'),keyOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+function tick(){const n=new Date(),e=data.days[dateKey()],open=e&&e.start&&!e.end&&isWorkDay(e);
+ $('liveClock').textContent=n.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:hr12()});
+ $('heroState').textContent=open?`On shift · ${fmt(duration(e))} so far`:e&&e.end?'Shift complete today':e&&e.type==='off'?'Off day':'Not clocked in';
+ $('hero').classList.toggle('live',!!open)}
+function extras(){
+ const h=new Date().getHours(),k=dateKey(),t=dateFromKey(k),off=wkOff(t),wk=[];
+ $('greet').textContent=h<5?'Working late':h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+ for(let i=0;i<7;i++){const d=new Date(t);d.setDate(t.getDate()-off+i);wk.push(d)}
+ const mins=wk.map(d=>{const e=data.days[keyOf(d)];return isWorkDay(e)?duration(e):0});
+ const total=mins.reduce((a,b)=>a+b,0);
+ $('goalText').textContent=`${fmt(total)} worked this week`;
+ const max=Math.max(60,...mins);
+ $('bars').innerHTML=wk.map((d,i)=>{const e=data.days[keyOf(d)],c=(e&&e.type==='off'?' off':'')+(e&&e.type==='extra'?' extra':'')+(keyOf(d)===k?' now':'');
+  return `<div class="bar${c}" title="${fmt(mins[i])}"><div class="fill" data-h="${Math.round(mins[i]/max*100)}"></div><span>${d.toLocaleDateString([],{weekday:'narrow'})}</span></div>`}).join('');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#bars .fill').forEach(f=>f.style.height=f.dataset.h+'%')));
+ const me=Object.entries(data.days).filter(([a,e])=>cycleKeyOf(a)===cycleKeyOf(k)&&isWorkDay(e)),ds=me.map(([a,e])=>duration(e)),bc={};
+ $('cLong').textContent=fmt(Math.max(0,...ds));$('cAvg').textContent=fmt(ds.length?ds.reduce((a,b)=>a+b,0)/ds.length:0);
+ me.forEach(([a,e])=>{if(e.branch)bc[e.branch]=(bc[e.branch]||0)+1});
+ const tb=Object.entries(bc).sort((a,b)=>b[1]-a[1])[0];$('cBranch').textContent=tb?tb[0]:'—';tick()}
+const _render=render;render=function(){_render.apply(this,arguments);extras()};
+setInterval(tick,1000);setInterval(()=>{const e=data.days[dateKey()];if(e&&e.start&&!e.end)render()},30000);
+render();let v='home';try{v=sessionStorage.getItem('wt_view')||'home'}catch(e){}show(v);
+})();
+</script>
+<script>
+(function(){
+const S=()=>data.settings,MK='wt_mode',mq=matchMedia('(prefers-color-scheme: dark)'),H=document.documentElement,pad=n=>String(n).padStart(2,'0');
+const THEMES=[["default","Pearl","#e8eef9","#070c18","#3b6fee"],["ocean","Ocean","#e4f3f6","#061317","#0a8294"],["emerald","Emerald","#e6f5ed","#06130e","#0f8a62"],["sunset","Sunset","#fbeee8","#160b07","#d9623a"],["lavender","Lavender","#f2ecfb","#0e0a18","#7357d1"],["rose","Rose","#fbeaf0","#16090d","#c2325f"],["graphite","Graphite","#ececee","#0c0d0f","#3b4350"]];
+const mode=()=>{try{return localStorage.getItem(MK)||'auto'}catch(e){return 'auto'}};
+function meta(){const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).backgroundColor}
+function paintMode(){const m=mode();document.querySelectorAll('[data-mode-set]').forEach(b=>b.classList.toggle('active',b.dataset.modeSet===m))}
+document.querySelectorAll('[data-mode-set]').forEach(b=>b.onclick=()=>{const v=b.dataset.modeSet;try{v==='auto'?localStorage.removeItem(MK):localStorage.setItem(MK,v)}catch(e){}H.dataset.mode=v==='auto'?(mq.matches?'dark':'light'):v;paintMode();meta()});
+$('modeBtn').addEventListener('click',()=>{paintMode();meta()});
+$('swatches').innerHTML=THEMES.map(t=>`<button type="button" class="sw-btn" data-theme="${t[0]}" style="--c1:${t[2]};--c3:${t[3]};--c2:${t[4]}"><i></i>${t[1]}</button>`).join('');
+$('swatches').onclick=e=>{const b=e.target.closest('[data-theme]');if(!b)return;$('colorTheme').value=b.dataset.theme;$('colorTheme').dispatchEvent(new Event('change'));applyPrefs()};
+function weekdays(){const ws=S().weekStart===undefined?1:Number(S().weekStart);$('calendarWeekdays').innerHTML=Array.from({length:7},(_,i)=>`<div class="muted">${new Date(2023,0,1+ws+i).toLocaleDateString([],{weekday:'short'})}</div>`).join('')}
+function applyPrefs(){const s=S();
+ H.dataset.density=s.density||'compact';H.dataset.font=s.font||'system';$('fontFam').value=H.dataset.font;H.dataset.radius=s.radius||'soft';H.dataset.motion=s.motion||'on';H.dataset.hide=(s.hide||[]).join(' ');H.dataset.glass=s.glass||'on';H.dataset.glassLvl=s.glassLvl||'normal';$('glassTg').checked=H.dataset.glass==='on';$('glassLvl').value=H.dataset.glassLvl;
+ $('prDensity').value=H.dataset.density;$('prRadius').value=H.dataset.radius;$('motionTg').checked=H.dataset.motion==='on';
+ $('weekStart').value=String(s.weekStart===undefined?1:s.weekStart);$('timeFmt').value=s.timeFmt||'auto';$('defIn').value=defIn();$('defOut').value=defOut();
+ document.querySelectorAll('[data-show]').forEach(i=>i.checked=!(s.hide||[]).includes(i.dataset.show));
+ document.querySelectorAll('.sw-btn').forEach(b=>b.classList.toggle('active',b.dataset.theme===(s.theme||'default')));
+ paintMode();weekdays();meta()}
+window.applyPrefs=applyPrefs;
+const setp=(id,key,fn)=>$(id).onchange=()=>{S()[key]=fn?fn($(id).value):$(id).value;save();applyPrefs()};
+setp('prDensity','density');setp('fontFam','font');setp('prRadius','radius');setp('timeFmt','timeFmt');setp('weekStart','weekStart',Number);
+setp('defIn','defIn',v=>v||'12:00');setp('defOut','defOut',v=>v||'23:00');
+$('glassTg').onchange=()=>{S().glass=$('glassTg').checked?'on':'off';save();applyPrefs()};setp('glassLvl','glassLvl');
+$('motionTg').onchange=()=>{S().motion=$('motionTg').checked?'on':'off';save();applyPrefs()};
+document.querySelectorAll('[data-show]').forEach(i=>i.onchange=()=>{const h=new Set(S().hide||[]);i.checked?h.delete(i.dataset.show):h.add(i.dataset.show);S().hide=[...h];save();applyPrefs()});
+['defIn','defOut'].forEach(id=>$(id).addEventListener('change',fillDefaults));
+function fillDefaults(){if(!editingDay&&$('mType').value!=='off'){$('mIn').value=defIn();$('mOut').value=defOut()}}
+const shiftMk=(mk,n)=>{const[y,m]=mk.split('-').map(Number),d=new Date(y,m-1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)};
+const mName=mk=>new Date(mk+'-01T12:00:00').toLocaleDateString([],{month:'long',year:'numeric'});
+const r2=n=>Math.round(n*100)/100;
+function calc(mk,depth=0){
+ const s=S(),base=Number(s.baseSalary)||0,adj=s.monthlyAdjustments[mk]||{},allow=Number(adj.allowance)||0,ded=Number(adj.deduction)||0;
+ const pay=Object.entries(data.days).filter(([k,e])=>cycleKeyOf(k)===mk&&isWorkDay(e)).reduce((a,[,e])=>a+otPay(e),0);
+ const pm=shiftMk(mk,-1),pr=s.payments[pm],carry=depth<48&&pr&&pr.shift!==false?calc(pm,depth+1).left:0;
+ const rec=s.payments[mk],paid=rec?Number(rec.paid)||0:0,due=r2(base+pay+allow-ded+carry);
+ return{base,pay:r2(pay),allow,ded,carry:r2(carry),due,rec,paid,left:r2(due-paid)}}
+function status(c){if(!c.rec)return['none','Not recorded'];if(c.left>0.005)return['warn',c.rec.shift===false?'Partly paid':'Partly paid · carried'];if(c.left<-0.005)return['ok','Paid in advance'];return['ok','Fully paid']}
+function paintSalary(){
+ const s=S(),mk=salaryMonth,c=calc(mk),m=money,nx=mName(shiftMk(mk,1));
+ $('salMonth').textContent=mName(mk);$('salaryBase').textContent=m(c.base);$('salaryAddons').textContent=m(c.pay);
+ $('lgAllow').textContent='+ '+m(c.allow);$('lgDed').textContent='− '+m(c.ded);
+ $('rowCarry').style.display=c.carry?'flex':'none';$('lgCarryLbl').textContent='Unpaid from '+mName(shiftMk(mk,-1));$('lgCarry').textContent=m(c.carry);
+ $('salaryTotal').textContent=m(c.due);$('lgPaid').textContent=m(c.paid);$('lgLeft').textContent=m(c.left);
+ $('lgLeft').parentNode.className='statline tot '+(c.left>0.005?'warn':c.rec?'good':'');
+ const[cls,txt]=status(c);$('salBadge').className='badge '+cls;$('salBadge').textContent=txt;
+ if(document.activeElement!==$('salPaid'))$('salPaid').value=c.rec?c.rec.paid:'';
+ if(document.activeElement!==$('salNote'))$('salNote').value=c.rec&&c.rec.note||'';
+ $('salShift').checked=!c.rec||c.rec.shift!==false;
+ $('salaryBreakdown').textContent=cycleStart()>1?`Pay cycle: ${cycleText(mk)}. Overtime and extra-day pay come from attendance in these dates.`:`Overtime and extra-day pay come from attendance in ${mName(mk)}.`;
+ $('salShiftNote').textContent=!c.rec?`Enter what you received. Anything unpaid moves to ${nx} automatically.`:c.left>0.005?(c.rec.shift===false?`${m(c.left)} is unpaid and will not be carried over.`:`${m(c.left)} moves to ${nx} and is added to that month's salary.`):c.left<-0.005?`${m(-c.left)} was paid in advance and is taken off ${nx}.`:'Paid in full. Nothing carries over.';
+ const set=new Set([cycleKeyOf(dateKey()),...Object.keys(data.days).map(k=>cycleKeyOf(k)),...Object.keys(s.payments),...Object.keys(s.monthlyAdjustments)]);
+ $('payHist').innerHTML=[...set].filter(k=>/^\d{4}-\d{2}$/.test(k)).sort().reverse().slice(0,12).map(k=>{const x=calc(k),[cl,t]=status(x);return`<button type="button" class="payrow${k===mk?' active':''}" data-mk="${k}"><span><b>${mName(k)}</b><span class="muted">Due ${m(x.due)}${x.rec?' · Paid '+m(x.paid):''}</span></span><span class="badge ${cl}">${t}</span></button>`}).join('')}
+function paintHome(){
+ const mk=cycleKeyOf(dateKey()),c=calc(mk),[cls,t]=status(c);
+ $('hpDue').textContent=money(c.due);$('hpLeft').textContent=money(c.left);$('hpBadge').className='badge '+cls;$('hpBadge').textContent=t;
+ $('hpNote').textContent=c.carry?`Includes ${money(c.carry)} unpaid from ${mName(shiftMk(mk,-1))}.`:(cycleStart()>1?`Pay cycle ${cycleText(mk)}. `:'')+'Estimated from base salary, overtime and adjustments.'}
+$('payHist').onclick=e=>{const b=e.target.closest('[data-mk]');if(b){salaryMonth=b.dataset.mk;render();scrollTo({top:0,behavior:'smooth'})}};
+$('salPrev').onclick=()=>{salaryMonth=shiftMk(salaryMonth,-1);render()};$('salNext').onclick=()=>{salaryMonth=shiftMk(salaryMonth,1);render()};
+const rec=()=>S().payments[salaryMonth];
+const savePay=p=>{S().payments[salaryMonth]={...(rec()||{paid:0,shift:true}),...p};save()};
+$('salPaid').onchange=()=>{const v=$('salPaid').value;if(v===''){delete S().payments[salaryMonth];save();return}const n=Number(v);if(!(n>=0)){alert('Enter the amount you received, 0 or more.');return}savePay({paid:n})};
+$('salFull').onclick=()=>savePay({paid:Math.max(0,calc(salaryMonth).due)});
+$('salClear').onclick=()=>{delete S().payments[salaryMonth];save();alert('Payment cleared.')};
+$('salShift').onchange=()=>{if(!rec()){alert('Enter the amount paid first.');$('salShift').checked=true;return}savePay({shift:$('salShift').checked})};
+$('salNote').onchange=()=>{if(!rec()){alert('Enter the amount paid first.');$('salNote').value='';return}savePay({note:$('salNote').value.trim().slice(0,120)})};
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{const n=$('nav');n.classList.remove('squish');void n.offsetWidth;n.classList.add('squish')}));
+addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.bottom-nav');if(t){const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')}},{passive:true});
+function askTime(title,sub,validate){return new Promise(res=>{
+ const n=new Date(),v=pad(n.getHours())+':'+pad(n.getMinutes()),o=document.createElement('div');o.className='tm-ov';
+ o.innerHTML=`<div class="card tm-box" role="dialog" aria-modal="true" aria-label="${title}"><h2>${title}</h2><div class="muted">${sub}</div><label for="tmIn">Time</label><input id="tmIn" type="time" step="60" value="${v}"><div class="note" id="tmErr" style="color:var(--red);min-height:1.2em"></div><div class="actions" style="margin-bottom:0"><button type="button" class="secondary" id="tmNo">Cancel</button><button type="button" class="blue" id="tmOk">Set time</button></div></div>`;
+ document.body.appendChild(o);const inp=o.querySelector('#tmIn'),err=o.querySelector('#tmErr');
+ const done=r=>{document.removeEventListener('keydown',key);o.remove();res(r)};
+ const ok=()=>{if(!inp.value){err.textContent='Choose a time.';return}const t=new Date(`${dateKey()}T${inp.value}`).getTime(),m=validate(t);if(m){err.textContent=m;return}done(t)};
+ const key=e=>{if(e.key==='Escape')done(null);if(e.key==='Enter')ok()};
+ document.addEventListener('keydown',key);o.querySelector('#tmOk').onclick=ok;o.querySelector('#tmNo').onclick=()=>done(null);
+ o.addEventListener('pointerdown',e=>{if(e.target===o)done(null)});inp.focus()})}
+$('clockIn').onclick=async()=>{const k=dateKey(),old=data.days[k];
+ if(isWorkDay(old)&&!old.end){alert('You already have an open shift today.');return}
+ if(old&&old.type==='off'){alert('Today is marked as an off day. Change it using Manual entry first.');return}
+ const t=await askTime('Clock in','Set the time you started work.',t=>t>Date.now()+60000?'That time is in the future.':'');if(!t)return;
+ data.days[k]={type:$('todayType').value==='extra'?'extra':'work',branch:$('todayBranch').value,start:t,end:null,note:old&&old.note||''};save()};
+$('clockOut').onclick=async()=>{const d=data.days[dateKey()];if(!d||!d.start||d.end)return;
+ const t=await askTime('Clock out','Set the time you finished work.',t=>t>Date.now()+60000?'That time is in the future.':t<=d.start?`Clock-out must be after clock-in (${fmtTime(d.start)}).`:'');if(!t)return;
+ d.end=t;save();alert(`Saved. Net work: ${fmt(duration(d))}. Overtime: ${fmt(overtime(d))}.`)};
+function pdfBlob(r,title,range){
+ const cl=v=>String(v==null?'':v).normalize('NFKD').replace(/[^\x20-\x7E]/g,' ').replace(/\s+/g,' ').trim().replace(/[\\()]/g,'\\$&');
+ const T=(f,z,x,y,t)=>`BT /F${f} ${z} Tf ${x} ${y} Td (${cl(t)}) Tj ET\n`,L=(y,w=.6)=>`${w} w 40 ${y} m 555 ${y} l S\n`;
+ const rows=r.rows.map(([k,d])=>{const off=d.type==='off';return[k,off?'Off day':d.type==='extra'?'Extra day':'Regular',off?'-':fmtTime(d.start)+' - '+fmtTime(d.end),off?'-':fmt(duration(d)),off?'-':fmt(overtime(d)),d.branch||'Not set']});
+ const cols=[40,112,200,320,390,460],hdr=y=>['Date','Type','Time','Hours','Overtime','Branch'].map((h,i)=>T(2,9,cols[i],y,h)).join('')+L(y-5);
+ const pages=[];let y=700,cur=T(2,18,40,800,reportTitle())+T(1,10,40,783,title+' | '+range);
+ [['Total hours',fmt(r.total)],['Overtime',fmt(r.ot)],['Regular days',r.regular],['Extra days',r.extra],['Off days',r.off]].forEach((m,i)=>{cur+=T(1,8,40+i*105,752,m[0])+T(2,13,40+i*105,735,m[1])});
+ cur+=hdr(y);y-=18;
+ rows.forEach(row=>{if(y<50){pages.push(cur);cur=hdr(800);y=782}row.forEach((c,i)=>{cur+=T(1,9,cols[i],y,i===5?String(c).slice(0,16):c)});cur+=L(y-5,.2);y-=16});
+ if(!rows.length)cur+=T(1,9,40,y,'No attendance entries for this period.');
+ pages.push(cur);
+ const n=pages.length,fid=3+2*n,objs=[];objs[1]='<< /Type /Catalog /Pages 2 0 R >>';
+ objs[2]=`<< /Type /Pages /Kids [${pages.map((_,i)=>`${3+2*i} 0 R`).join(' ')}] /Count ${n} >>`;
+ pages.forEach((st,i)=>{objs[3+2*i]=`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${fid} 0 R /F2 ${fid+1} 0 R >> >> /Contents ${4+2*i} 0 R >>`;objs[4+2*i]=`<< /Length ${st.length} >>\nstream\n${st}\nendstream`});
+ objs[fid]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>';objs[fid+1]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>';
+ let out='%PDF-1.4\n';const off=[0];for(let i=1;i<objs.length;i++){off[i]=out.length;out+=`${i} 0 obj\n${objs[i]}\nendobj\n`}
+ const x=out.length;out+=`xref\n0 ${objs.length}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;
+ return new Blob([out],{type:'application/pdf'})}
+buildReportPreview=function(){
+ const r=getReportData(),fd=d=>d.toLocaleDateString([],{day:'numeric',month:'long',year:'numeric'}),title=reportPeriod==='week'?'Weekly report':'Monthly report',range=(reportPeriod==='week'||cycleStart()>1)?fd(r.start)+' - '+fd(r.end):r.start.toLocaleDateString([],{month:'long',year:'numeric'});
+ const name=fileName(`My_Work_Tracker_${reportPeriod}_Report.pdf`),blob=pdfBlob(r,title,range),file=new File([blob],name,{type:'application/pdf'}),url=URL.createObjectURL(blob);
+ const body=r.rows.map(([k,d])=>{const o=d.type==='off';return`<tr><td>${escapeHTML(k)}</td><td>${o?'Off day':d.type==='extra'?'Extra working day':'Regular work'}</td><td>${o?'—':fmt(duration(d))}</td><td>${o?'—':fmt(overtime(d))}</td><td>${escapeHTML(d.branch||'Not set')}</td></tr>`}).join('')||'<tr><td colspan="5">No attendance entries for this period.</td></tr>';
+ const o=document.createElement('div');o.className='rp-ov';
+ o.innerHTML=`<div class="rp-sheet"><div class="rp-act"><button type="button" class="rp-b full" id="rpShare">Share / Save to Files</button><button type="button" class="rp-b" id="rpDl">Download PDF</button><button type="button" class="rp-b" id="rpOpen">Open PDF</button><button type="button" class="rp-b" id="rpPrint">Print</button><button type="button" class="rp-b alt" id="rpClose">Close</button></div><div class="rp-help"><b>Saving on your phone:</b> iPhone: tap Share / Save to Files, then choose Save to Files. Android: tap Download PDF, or Share and choose Drive or Files. If nothing appears, tap Open PDF and save it from the viewer.</div><h1>${escapeHTML(reportTitle())}</h1><div class="m">${title} · ${escapeHTML(range)}</div><div class="rp-m"><div>Total hours<b>${fmt(r.total)}</b></div><div>Overtime<b>${fmt(r.ot)}</b></div><div>Regular days<b>${r.regular}</b></div><div>Extra days<b>${r.extra}</b></div><div>Off days<b>${r.off}</b></div></div><div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Attendance</th><th>Hours</th><th>Overtime</th><th>Branch</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
+ document.body.appendChild(o);
+ const q=id=>o.querySelector('#'+id),dl=()=>{const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();alert('Download started. Check your Downloads or Files app.')};
+ q('rpShare').onclick=async()=>{try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}dl()};
+ q('rpDl').onclick=dl;q('rpOpen').onclick=()=>{const w=window.open(url,'_blank');if(!w)location.href=url};q('rpPrint').onclick=()=>window.print();
+ q('rpClose').onclick=()=>{o.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}};
+$('previewReport').onclick=buildReportPreview;
+
+/* ===== Attendance history PDF ===== */
+function histData(){
+ const sel=$('histPdfPeriod').value,br=$('historyBranch').value||'all';
+ let start,end,label,mk=null;
+ if(sel==='cycle'||sel==='prev'){const cur=cycleKeyOf(dateKey());mk=sel==='cycle'?cur:shiftMk(cur,-1);const r=cycleRange(mk);start=r.start;end=r.end;label=(sel==='cycle'?'This pay cycle':'Previous pay cycle')+' ('+mName(mk)+' salary)'}
+ else if(sel==='custom'){const f=$('histFrom').value,t=$('histTo').value;if(!f||!t||f>t)return{err:'Choose a valid From and To date.'};start=dateFromKey(f);end=dateFromKey(t);label='Custom period'}
+ else{const ks=Object.keys(data.days).sort();if(!ks.length)return{err:'There are no attendance entries yet.'};start=dateFromKey(ks[0]);end=dateFromKey(ks[ks.length-1]);label='All entries'}
+ const rows=Object.entries(data.days).filter(([k,d])=>{const x=dateFromKey(k);return x>=start&&x<=end&&(br==='all'||d.branch===br)}).sort((a,b)=>a[0].localeCompare(b[0]));
+ if(!rows.length)return{err:'No attendance entries in this period'+(br==='all'?'.':' for '+br+'.')};
+ const work=rows.filter(([,d])=>isWorkDay(d)),reg=work.filter(([,d])=>d.type==='work'),ext=work.filter(([,d])=>d.type==='extra'),off=rows.filter(([,d])=>d.type==='off');
+ const sum=(a,f)=>a.reduce((t,[,d])=>t+f(d),0),net=sum(work,duration),ot=sum(work,overtime),otP=sum(reg,otPay),exP=sum(ext,otPay),longest=Math.max(0,...work.map(([,d])=>duration(d)));
+ const bm={};work.forEach(([,d])=>{const n=d.branch||'Not set',b=bm[n]||(bm[n]={name:n,days:0,net:0,ot:0,pay:0});b.days++;b.net+=duration(d);b.ot+=overtime(d);b.pay+=otPay(d)});
+ const items=[['Total days worked',work.length],['Regular days',reg.length],['Extra working days',ext.length],['Off days',off.length],['Total working time',fmt(net)],['Average per working day',fmt(work.length?net/work.length:0)],['Longest day',fmt(longest)],['Total overtime',fmt(ot)],['Overtime pay (regular days)',money(otP)],['Extra-day pay',money(exP)],['Total OT + extra pay',money(otP+exP)],['Total entries',rows.length]];
+ return{rows,work,start,end,label,mk,br,items,net,ot,pay:otP+exP,branches:Object.values(bm),sal:mk?calc(mk):null};
+}
+const hpWeek=k=>dateFromKey(k).toLocaleDateString('en-US',{weekday:'short'});
+const hpFd=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const hpAdj=d=>d.manualOTMinutes!=null||d.manualOTPay!=null;
+const hpType=d=>d.type==='off'?'Off day':d.type==='extra'?'Extra day':'Regular';
+function histPdf(h){
+ const cl=v=>String(v==null?'':v).normalize('NFKD').replace(/[^\x20-\x7E]/g,' ').replace(/\s+/g,' ').trim().replace(/[\\()]/g,'\\$&');
+ const T=(f,z,x,y,t)=>`BT /F${f} ${z} Tf ${x} ${y} Td (${cl(t)}) Tj ET\n`,L=(y,w=.6)=>`${w} w 40 ${y} m 555 ${y} l S\n`;
+ const pages=[];
+ let cur=T(2,18,40,800,reportTitle())+T(1,10,40,783,'Attendance history report')+T(1,9,40,769,h.label+' | '+hpFd(h.start)+' - '+hpFd(h.end))+T(1,9,40,757,'Branch: '+(h.br==='all'?'All branches':h.br)+' | Generated: '+new Date().toLocaleString('en-GB'))+L(748,.8);
+ let y=730;
+ const newPage=()=>{pages.push(cur);cur=T(2,10,40,810,reportTitle()+' - Attendance history | '+h.label)+L(802,.4);y=786};
+ cur+=T(2,11,40,y,'Summary');y-=8;cur+=L(y,.3);y-=24;
+ h.items.forEach((it,i)=>{if(i&&i%3===0)y-=36;const x=40+(i%3)*195;cur+=T(1,8,x,y+12,it[0])+T(2,12,x,y-2,it[1])});y-=38;
+ if(h.sal){const s=h.sal;cur+=T(2,11,40,y,'Salary for this pay cycle (all branches)');y-=8;cur+=L(y,.3);y-=16;
+  const sr=[['Base salary',money(s.base)],['Overtime and extra-day pay',money(s.pay)],['Allowance','+ '+money(s.allow)],['Deduction','- '+money(s.ded)]];
+  if(s.carry)sr.push(['Unpaid from previous cycle',money(s.carry)]);
+  sr.push(['Total due',money(s.due),1]);
+  if(s.rec){sr.push(['Amount received',money(s.paid)]);sr.push([s.left>0.005?'Still unpaid':s.left<-0.005?'Paid in advance':'Balance',money(Math.abs(s.left)),1])}
+  sr.forEach(r=>{cur+=T(r[2]?2:1,10,40,y,r[0])+T(r[2]?2:1,10,230,y,r[1]);y-=15});y-=10}
+ if(h.branches.length>1){if(y<160)newPage();cur+=T(2,11,40,y,'By branch (days worked)');y-=8;cur+=L(y,.3);y-=14;
+  const bc=[40,200,260,340,420];['Branch','Days','Hours','Overtime','OT pay'].forEach((t,i)=>{cur+=T(2,9,bc[i],y,t)});y-=14;
+  h.branches.forEach(b=>{[b.name,b.days,fmt(b.net),fmt(b.ot),money(b.pay)].forEach((t,i)=>{cur+=T(1,9,bc[i],y,t)});y-=14});y-=10}
+ const cols=[40,98,132,192,244,296,346,402,458],heads=['Date','Day','Type','In','Out','Hours','OT','OT pay','Branch'];
+ const hdr=()=>{heads.forEach((t,i)=>{cur+=T(2,8.5,cols[i],y,t)});cur+=L(y-5);y-=18};
+ if(y<150)newPage();
+ cur+=T(2,11,40,y,'Daily details');y-=18;hdr();
+ h.rows.forEach(([k,d])=>{const o=d.type==='off';if(y<62){newPage();hdr()}
+  const v=[k,hpWeek(k),hpType(d),o?'-':fmtTime(d.start),o?'-':(d.end?fmtTime(d.end):'Open'),o?'-':fmt(duration(d)),o?'-':fmt(overtime(d))+(hpAdj(d)?'*':''),o?'-':money(otPay(d)),String(d.branch||'Not set').slice(0,18)];
+  v.forEach((t,i)=>{cur+=T(1,8.5,cols[i],y,t)});
+  if(d.note){y-=10;cur+=T(1,7.5,98,y,'Note: '+String(d.note).slice(0,110))}
+  cur+=L(y-5,.2);y-=16});
+ if(y<62)newPage();
+ cur+=L(y+8,.8);cur+=T(2,9,40,y-4,'TOTAL')+T(2,9,cols[5],y-4,fmt(h.net))+T(2,9,cols[6],y-4,fmt(h.ot))+T(2,9,cols[7],y-4,money(h.pay));y-=24;
+ cur+=T(1,7.5,40,y,'* custom overtime / pay adjustment.  Open = shift not clocked out yet.  Non-English characters in notes are not shown in the PDF.');
+ pages.push(cur);
+ const total=pages.length,pg=pages.map((p,i)=>p+T(1,8,40,22,reportTitle()+' - Attendance history')+T(1,8,490,22,`Page ${i+1} of ${total}`));
+ const n=pg.length,fid=3+2*n,objs=[];objs[1]='<< /Type /Catalog /Pages 2 0 R >>';
+ objs[2]=`<< /Type /Pages /Kids [${pg.map((_,i)=>`${3+2*i} 0 R`).join(' ')}] /Count ${n} >>`;
+ pg.forEach((st,i)=>{objs[3+2*i]=`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${fid} 0 R /F2 ${fid+1} 0 R >> >> /Contents ${4+2*i} 0 R >>`;objs[4+2*i]=`<< /Length ${st.length} >>\nstream\n${st}\nendstream`});
+ objs[fid]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>';objs[fid+1]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>';
+ let out='%PDF-1.4\n';const off=[0];for(let i=1;i<objs.length;i++){off[i]=out.length;out+=`${i} 0 obj\n${objs[i]}\nendobj\n`}
+ const x=out.length;out+=`xref\n0 ${objs.length}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;
+ return new Blob([out],{type:'application/pdf'})}
+$('histPdfPeriod').onchange=()=>{$('histCustom').style.display=$('histPdfPeriod').value==='custom'?'grid':'none'};
+{const r=cycleRange(cycleKeyOf(dateKey())),k=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());$('histFrom').value=k(r.start);$('histTo').value=k(r.end)}
+$('histPdf').onclick=()=>{
+ const h=histData();if(h.err){alert(h.err);return}
+ const name=fileName(`Attendance_History_${dateKey()}.pdf`),blob=histPdf(h),file=new File([blob],name,{type:'application/pdf'}),url=URL.createObjectURL(blob);
+ const metrics=h.items.map(it=>`<div>${escapeHTML(it[0])}<b>${escapeHTML(String(it[1]))}</b></div>`).join('');
+ let salHtml='';if(h.sal){const s=h.sal;salHtml=`<h2 style="font-size:1rem;color:#18324d;margin:1rem 0 .3rem">Salary for this pay cycle (all branches)</h2><div class="rp-m"><div>Base salary<b>${money(s.base)}</b></div><div>OT and extra-day pay<b>${money(s.pay)}</b></div><div>Allowance<b>${money(s.allow)}</b></div><div>Deduction<b>${money(s.ded)}</b></div>${s.carry?`<div>Unpaid from last cycle<b>${money(s.carry)}</b></div>`:''}<div>Total due<b>${money(s.due)}</b></div>${s.rec?`<div>Received<b>${money(s.paid)}</b></div><div>${s.left>0.005?'Still unpaid':s.left<-0.005?'Paid in advance':'Balance'}<b>${money(Math.abs(s.left))}</b></div>`:''}</div>`}
+ const body=h.rows.map(([k,d])=>{const o=d.type==='off';return`<tr><td>${k}</td><td>${hpWeek(k)}</td><td>${hpType(d)}</td><td>${o?'—':fmtTime(d.start)}</td><td>${o?'—':(d.end?fmtTime(d.end):'Open')}</td><td>${o?'—':fmt(duration(d))}</td><td>${o?'—':fmt(overtime(d))+(hpAdj(d)?'*':'')}</td><td>${o?'—':money(otPay(d))}</td><td>${escapeHTML(d.branch||'Not set')}</td><td>${escapeHTML(d.note||'')}</td></tr>`}).join('');
+ const o=document.createElement('div');o.className='rp-ov';
+ o.innerHTML=`<div class="rp-sheet"><div class="rp-act"><button type="button" class="rp-b full" id="hpShare">Share / Save to Files</button><button type="button" class="rp-b" id="hpDl">Download PDF</button><button type="button" class="rp-b" id="hpOpen">Open PDF</button><button type="button" class="rp-b alt full" id="hpClose">Close</button></div><div class="rp-help"><b>Saving on your phone:</b> iPhone: tap Share / Save to Files, then choose Save to Files. Android: tap Download PDF, or Share and choose Drive or Files. If nothing appears, tap Open PDF and save it from the viewer.</div><h1>${escapeHTML(reportTitle())}</h1><div class="m">Attendance history · ${escapeHTML(h.label)} · ${hpFd(h.start)} – ${hpFd(h.end)} · ${h.br==='all'?'All branches':escapeHTML(h.br)}</div><div class="rp-m">${metrics}</div>${salHtml}<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Day</th><th>Type</th><th>In</th><th>Out</th><th>Hours</th><th>OT</th><th>OT pay</th><th>Branch</th><th>Note</th></tr></thead><tbody>${body}<tr><td colspan="5"><b>TOTAL</b></td><td><b>${fmt(h.net)}</b></td><td><b>${fmt(h.ot)}</b></td><td><b>${money(h.pay)}</b></td><td colspan="2"></td></tr></tbody></table></div></div>`;
+ document.body.appendChild(o);
+ const q=id=>o.querySelector('#'+id),dl=()=>{const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();alert('Download started. Check your Downloads or Files app.')};
+ q('hpShare').onclick=async()=>{try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}dl()};
+ q('hpDl').onclick=dl;q('hpOpen').onclick=()=>{const w=window.open(url,'_blank');if(!w)location.href=url};
+ q('hpClose').onclick=()=>{o.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}};
+download=function(name,content,type){
+ if(type.startsWith('text/csv')){if(userName()){const v=/^[=+\-@]/.test(userName())?"'"+userName():userName();content='"Name","'+v.replace(/"/g,'""')+'"\r\n'+content;}name=fileName(name);}
+ const blob=new Blob([type==='text/csv'?'\ufeff'+content:content],{type}),file=new File([blob],name,{type}),url=URL.createObjectURL(blob);
+ const save=()=>{const a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(url)},60000);alert('Saved '+name+'. Check your Downloads or Files app.')};
+ if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:name}).catch(e=>{if(!e||e.name!=='AbortError')save()});return}
+ save()};
+$('csv').onclick=()=>{
+ const q=v=>{v=String(v==null?'':v);if(/^[=+@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'},cur=S().currency||'AED';
+ const rows=[['Date','Type','Branch','Clock In','Clock Out','Net Time (h:mm)','Overtime (h:mm)','Pay ('+cur+')','Note']];
+ Object.entries(data.days).sort().forEach(([k,d])=>{
+  if(d.type==='off')rows.push([k,'Off day',d.branch||'','','','','','',d.note||'']);
+  else if(d.end)rows.push([k,d.type==='extra'?'Extra working day':'Regular work',d.branch||'',fmtTime(d.start),fmtTime(d.end),fmt(duration(d)),fmt(overtime(d)),otPay(d).toFixed(2),d.note||'']);
+ });
+ if(rows.length<2){alert('No attendance to export yet.');return}
+ download('work-attendance.csv',rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv')};
+const _r=render;render=function(){_r.apply(this,arguments);paintSalary();paintHome()};
+applyDisplaySettings();applyPrefs();fillDefaults();render();
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),hero=$('hero'),rw=document.createElement('div');
+rw.className='ring-wrap';rw.setAttribute('role','img');rw.setAttribute('aria-label','Shift progress');
+rw.innerHTML='<svg class="ring" viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg" cx="60" cy="60" r="52"/></svg><div class="ring-label"><strong>0h</strong><span>of 10h</span></div>';
+hero.insertBefore(rw,$('goalText'));
+const fg=rw.querySelector('.ring-fg'),lab=rw.querySelector('strong'),sub=rw.querySelector('span');
+function ring(){try{const e=data.days[dateKey()],m=e&&isWorkDay(e)&&e.start?duration(e):0,cap=Math.max(1,(Number(data.settings.otThreshold)||10)*60),p=Math.min(1,m/cap);
+ fg.style.strokeDashoffset=(326.7*(1-p)).toFixed(1);rw.classList.toggle('ot',m>cap);lab.textContent=m?fmt(m):'0h';sub.textContent=m>cap?'overtime':'of '+(cap/60)+'h'}catch(x){}}
+ring();setInterval(ring,1000);
+const nav=$('nav'),ind=nav.querySelector('.nav-indicator'),btns=[...nav.querySelectorAll('button')];
+const place=()=>{const a=nav.querySelector('button.active');if(a){ind.style.left=a.offsetLeft+'px';ind.style.width=a.offsetWidth+'px'}};
+btns.forEach(b=>{new MutationObserver(place).observe(b,{attributes:true,attributeFilter:['class']});b.addEventListener('click',()=>{ind.classList.remove('squish');void ind.offsetWidth;ind.classList.add('squish')})});
+addEventListener('resize',place);place();requestAnimationFrame(place);document.fonts&&document.fonts.ready.then(place);
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),NAME='work-attendance-backup.json',LK='wt_fs_last';try{localStorage.removeItem('wt_gd')}catch(e){}
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('wt_fs',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const hget=async()=>{try{const d=await idb();return await new Promise(res=>{const q=d.transaction('h').objectStore('h').get('dir');q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}catch(e){return null}};
+const hset=async v=>{try{const d=await idb();await new Promise(res=>{const t=d.transaction('h','readwrite');v?t.objectStore('h').put(v,'dir'):t.objectStore('h').delete('dir');t.oncomplete=t.onerror=()=>res()})}catch(e){}};
+const json=()=>JSON.stringify(data,null,2);
+const when=t=>new Date(t).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+let dir=null,timer=null,dirty=false;
+const supported=!!window.showDirectoryPicker;
+function paint(msg){
+ $('fsActs').hidden=!dir;
+ $('fsPick').textContent=dir?'Change':'Choose';
+ if(!supported){$('fsStatus').textContent='Not supported in this browser. Use Share instead.';$('fsPick').disabled=true;return}
+ $('fsStatus').textContent=msg||(dir?('Saving to folder "'+dir.name+'"'+(localStorage.getItem(LK)?'. Last saved '+when(+localStorage.getItem(LK)):'')):'Choose your Google Drive folder and every change is saved there automatically. Works on desktop Chrome or Edge with Drive for desktop installed.');
+}
+async function write(interactive){
+ if(!dir)return;
+ try{
+  let p=await dir.queryPermission({mode:'readwrite'});
+  if(p!=='granted'){
+   if(!interactive){dirty=true;paint('Tap "Save now" to allow folder access again');return}
+   p=await dir.requestPermission({mode:'readwrite'});
+   if(p!=='granted'){paint('Folder access was not allowed');return}
+  }
+  const f=await dir.getFileHandle(NAME,{create:true}),w=await f.createWritable();
+  await w.write(json());await w.close();
+  dirty=false;localStorage.setItem(LK,Date.now());paint();
+ }catch(e){dirty=true;paint('Could not save to the folder: '+(e.message||e.name))}
+}
+window.fsSchedule=function(){if(!dir)return;clearTimeout(timer);timer=setTimeout(()=>write(false),2000)};
+$('fsPick').onclick=async()=>{
+ try{const h=await showDirectoryPicker({mode:'readwrite'});dir=h;await hset(h);await write(true)}
+ catch(e){if(e.name!=='AbortError')paint('Could not open that folder')}
+};
+$('fsNow').onclick=()=>write(true);
+$('fsOff').onclick=async()=>{dir=null;await hset(null);paint()};
+$('fsShare').onclick=async()=>{
+ const file=new File([json()],NAME,{type:'application/json'});
+ try{
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Work tracker backup'})}
+  else{download(NAME,json(),'application/json');alert('Sharing is not available here, so the backup was downloaded. Upload it to Drive from your Downloads.')}
+ }catch(e){if(e.name!=='AbortError')alert('Could not share the backup.')}
+};
+addEventListener('visibilitychange',()=>{if(!document.hidden&&dir&&dirty)write(false)});
+if(supported)hget().then(h=>{dir=h;paint();if(dir)write(false)});else paint();
+})();
+</script>
+<script>
+(function(){
+const K='wt_gas',$=id=>document.getElementById(id);
+let st={auto:true};try{st=Object.assign(st,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+const put=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+let timer=null,busy=false,again=false;
+const ready=()=>!!(st.url&&st.key);
+function paint(msg){
+ $('gasUrl').value=st.url||'';$('gasKey').value=st.key||'';$('gasAuto').checked=st.auto!==false;
+ $('gasStatus').textContent=msg||(st.dirty&&ready()?'Waiting to back up…':st.last?'Last Drive backup: '+new Date(st.last).toLocaleString():'No Drive backup yet');
+}
+async function call(action,payload){
+ if(!ready())throw new Error('Add the web app link and secret key first');
+ if(!/^https:\/\/script\.google\.com\//.test(st.url))throw new Error('The link should start with https://script.google.com/');
+ let r;
+ try{r=await fetch(st.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:st.key,action,data:payload})})}
+ catch(e){throw new Error('Could not reach Google Drive. Check your connection and link.')}
+ let j;try{j=await r.json()}catch(e){throw new Error('Unexpected reply. Check the link is a deployed web app open to Anyone.')}
+ if(!j.ok)throw new Error(j.error||'Drive backup failed');
+ return j;
+}
+async function backup(){
+ if(!ready())return;
+ if(busy){again=true;return}
+ busy=true;clearTimeout(timer);
+ try{paint('Backing up…');await call('backup',data);st.last=Date.now();st.dirty=false;put();paint()}
+ catch(e){st.dirty=true;put();paint(e.message+' Your data is safe on this device.')}
+ finally{busy=false;if(again){again=false;window.gasSchedule()}}
+}
+window.gasSchedule=function(){
+ if(!ready()||st.auto===false)return;
+ st.dirty=true;put();clearTimeout(timer);timer=setTimeout(backup,3000);
+};
+const saveInputs=()=>{st.url=$('gasUrl').value.trim();st.key=$('gasKey').value.trim();put()};
+$('gasUrl').onchange=$('gasKey').onchange=()=>{saveInputs();paint()};
+$('gasAuto').onchange=e=>{st.auto=e.target.checked;put();if(st.auto&&ready())backup()};
+$('gasNow').onclick=async()=>{saveInputs();if(!ready()){paint('Add the web app link and secret key first');return}await backup()};
+$('gasRestore').onclick=async()=>{
+ saveInputs();
+ try{
+  paint('Getting your backup…');
+  const j=await call('restore');paint();
+  const dt=new DataTransfer();dt.items.add(new File([JSON.stringify(j.data)],'work-attendance-backup.json',{type:'application/json'}));
+  const inp=$('restoreFile');inp.files=dt.files;inp.dispatchEvent(new Event('change'));
+ }catch(e){paint(e.message)}
+};
+addEventListener('visibilitychange',()=>{if(!document.hidden&&st.dirty&&ready()&&st.auto!==false&&!busy)backup()});
+addEventListener('online',()=>{if(st.dirty&&ready()&&st.auto!==false)backup()});
+paint();
+if(st.dirty&&ready()&&st.auto!==false)setTimeout(backup,2500);
+})();
+</script>
+<div id="remBanner" aria-live="assertive"></div>
+<script>
+(function(){
+const R=()=>{const s=data.settings;return{on:!!s.remOn,in:s.remIn||'12:15',out:s.remOut||'23:15',every:Math.min(240,Math.max(5,Number(s.remEvery)||30))}};
+const tm=t=>{const[a,b]=String(t).split(':').map(Number);return(a||0)*60+(b||0)};
+const last={},snooze={},ban=$('remBanner');
+function yKey(){const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+async function notify(title,body,tag){
+ try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg){await reg.showNotification(title,{body,tag,renotify:true});return}}catch(e){}
+ try{new Notification(title,{body,tag})}catch(e){}
+}
+function items(){
+ const r=R(),out=[];if(!r.on)return out;
+ const now=new Date(),mins=now.getHours()*60+now.getMinutes(),k=dateKey(),d=data.days[k],yk=yKey(),y=data.days[yk];
+ if(y&&isWorkDay(y)&&y.start&&!y.end&&!snooze['y'+yk])out.push({id:'y',tag:'missed-'+yk,text:`You did not clock out on ${yk}. Fix it so hours and overtime are correct.`,act:'Fix entry',fn:()=>loadEntryForEdit(yk),notify:false});
+ if(!d){if(mins>=tm(r.in))out.push({id:'in',tag:'clock-in',text:'You have not clocked in today.',act:'Clock in',fn:()=>{$('clockIn').click()},notify:true,title:'Clock in reminder'})}
+ else if(isWorkDay(d)&&d.start&&!d.end&&mins>=tm(r.out))out.push({id:'out',tag:'clock-out',text:`You are still clocked in (since ${fmtTime(d.start)}). Did you forget to clock out?`,act:'Clock out',fn:()=>{$('clockOut').click()},notify:true,title:'Clock out reminder'});
+ return out}
+function check(){
+ const list=items(),now=Date.now(),r=R();
+ const show=list.filter(i=>i.id==='y'||!(snooze[i.id]&&now<snooze[i.id]));
+ ban.innerHTML='';
+ show.forEach(i=>{const el=document.createElement('div');el.className='ri';el.innerHTML=`<span>${escapeHTML(i.text)}</span><button type="button" class="blue" data-a="go">${i.act}</button><button type="button" class="secondary" data-a="later">${i.id==='y'?'Dismiss':'Later'}</button>`;
+  el.querySelector('[data-a=go]').onclick=()=>{i.id!=='y'&&(snooze[i.id]=Date.now()+60000);i.fn();check()};
+  el.querySelector('[data-a=later]').onclick=()=>{if(i.id==='y')snooze['y'+yKey()]=1;else snooze[i.id]=Date.now()+r.every*60000;check()};
+  ban.appendChild(el);
+  if(i.notify&&now-(last[i.id]||0)>=r.every*60000){last[i.id]=now;notify(i.title,i.text,i.tag)}});
+ ban.style.display=show.length?'flex':'none'}
+const _r=render;render=function(){_r.apply(this,arguments);check()};
+function paintRem(){const s=data.settings;$('remOn').checked=!!s.remOn;$('remIn').value=s.remIn||'12:15';$('remOut').value=s.remOut||'23:15';$('remEvery').value=s.remEvery||30;
+ const st=!('Notification' in window)?'Phone notifications are not supported in this browser. In-app banners still work.':Notification.permission==='granted'?'Phone notifications are allowed.':Notification.permission==='denied'?'Phone notifications are blocked. Allow them in your browser or phone site settings. In-app banners still work.':'Tap Allow phone notifications to get alerts outside the app screen.';
+ $('remStatus').textContent=st}
+const saveRem=()=>{const s=data.settings;s.remOn=$('remOn').checked;s.remIn=$('remIn').value||'12:15';s.remOut=$('remOut').value||'23:15';s.remEvery=Math.min(240,Math.max(5,Number($('remEvery').value)||30));save();paintRem();check()};
+['remOn','remIn','remOut','remEvery'].forEach(id=>$(id).onchange=saveRem);
+$('remPerm').onclick=async()=>{if(!('Notification' in window)){alert('This browser does not support notifications.');return}try{await Notification.requestPermission()}catch(e){}paintRem()};
+$('remTest').onclick=()=>{notify('Work Tracker test','This is how a reminder will look.','test');const el=document.createElement('div');alert('Test sent. If you saw nothing, allow notifications first. In-app banners appear when a reminder is due.')};
+paintRem();check();
+setInterval(check,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});addEventListener('focus',check);
+})();
+</script>
+<script>
+/* Auto-update: the service worker fetches the newest index.html every time the app opens online. */
+(function(){
+ if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
+ const had=!!navigator.serviceWorker.controller;let reloaded=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;reloaded=true;location.reload()});
+ navigator.serviceWorker.register('sw.js').then(reg=>{
+  const upd=()=>{try{reg.update()}catch(e){}};
+  upd();document.addEventListener('visibilitychange',()=>{if(!document.hidden)upd()});setInterval(upd,30*60000);
+ }).catch(()=>{});
+})();
+</script>
+<script>
+(function(){
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function missing(start,end){
+ const first=Object.keys(data.days).sort()[0];if(!first)return[];
+ const d=dateFromKey(first>key(start)?first:key(start)),today=key(new Date()),last=key(end),out=[];
+ for(;key(d)<=last&&key(d)<today;d.setDate(d.getDate()+1)){
+  const k=key(d),e=data.days[k];
+  if(!e)out.push([k,'No entry']);
+  else if(e.type!=='off'&&!e.start)out.push([k,'No clock-in']);
+  else if(e.type!=='off'&&!e.end)out.push([k,'No clock-out']);
+ }
+ return out;
+}
+const card=document.createElement('section');card.className='card';card.id='missingCard';
+$('attendanceSection').before(card);
+function paint(){
+ const r=cycleRange(cycleKeyOf(key(new Date()))),list=missing(r.start,r.end);
+ card.innerHTML='<h2>Missing records</h2><div class="muted">'+(list.length?list.length+' in this pay cycle. Tap a date to fix it. For a day off, choose Off day.':'Nothing missing in this pay cycle.')+'</div>';
+ list.forEach(([k,why])=>{const b=document.createElement('button');b.type='button';b.className='smallbtn blue';b.style.margin='8px 8px 0 0';b.textContent=k+' · '+why;
+  b.onclick=()=>{if(data.days[k]){loadEntryForEdit(k);if(!data.days[k].end)$('mOut').value=''}else{resetEntryEditor();$('mDate').value=k;$('attendanceSection').scrollIntoView({behavior:'smooth'})}};
+  card.appendChild(b)});
+}
+const oldSave=save;save=function(){const x=oldSave.apply(this,arguments);paint();return x};
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest&&ev.target.closest('#csv,#histPdf,#previewReport,[data-view]');if(!b)return;
+ if(b.dataset.view){paint();return}
+ let start,end;
+ if(b.id==='csv'){const k=Object.keys(data.days).sort();if(!k.length)return;start=dateFromKey(k[0]);end=new Date()}
+ else{const r=b.id==='histPdf'?histData():getReportData();if(r.err)return;start=r.start;end=r.end}
+ const list=missing(start,end);if(!list.length)return;
+ const shown=list.slice(-8).map(([k,w])=>k+': '+w).join('\n');
+ if(!confirm(list.length+' missing record(s)'+(list.length>8?', latest 8':'')+':\n'+shown+'\n\nExport anyway?')){ev.preventDefault();ev.stopImmediatePropagation()}
+},true);
+paint();
+})();
+</script>
+</body></html>
